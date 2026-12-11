@@ -428,7 +428,7 @@
         },
         {
             "id": "a34",
-            "title": "Turing",
+            "title": "SFT/RLHF data for a frontier lab",
             "descriptor": "A year inside the data behind LLMs",
             "year": "2024 → 2025",
             "popover": [
@@ -438,7 +438,7 @@
         },
         {
             "id": "a36",
-            "title": "Faradworks",
+            "title": "Pinscope",
             "descriptor": "AI agents reviewing hardware designs",
             "year": "2025",
             "links": [
@@ -448,7 +448,7 @@
                 },
                 {
                     "url": "https://www.pinscope.ai/",
-                    "label": "Pinscope"
+                    "label": "Website"
                 }
             ],
             "popover": [
@@ -550,21 +550,17 @@
         },
         {
             "id": "a41",
-            "title": "Solumn AI",
-            "descriptor": "Safety evaluations for frontier models",
-            "year": "2026 → now",
+            "title": "Automated red-teaming",
+            "descriptor": "Jailbreaks composed from attack recipes",
+            "year": "2026",
             "links": [
                 {
                     "url": "/writing/red-teaming-genai-safety/",
                     "label": "The write-up"
-                },
-                {
-                    "url": "https://solumn.ai/#case-study",
-                    "label": "Case study"
                 }
             ],
             "popover": [
-                "I lead technical work at Solumn AI, where we run safety evaluations for frontier models, focused on cyber harm and loss of control."
+                "A framework I designed at Solumn AI that generates compositional jailbreaks: an LLM assembles attack recipes from instruction, obfuscation and behavioural-manipulation strategies."
             ]
         }
     ]
