@@ -17,22 +17,5 @@ function toggleColorMode() {
 // Attach the event listener
 toggleButton.addEventListener("click", toggleColorMode);
 
-// Determine initial color mode
-const savedMode = localStorage.getItem("color-mode");
-if (savedMode) {
-    // Apply saved preference
-    if (savedMode === "dark") {
-        document.documentElement.classList.add("dark-mode");
-        toggleIcon.textContent = "🌙";
-    } else {
-        toggleIcon.textContent = "🌞";
-    }
-} else {
-    // Default to system preference
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        document.documentElement.classList.add("dark-mode");
-        toggleIcon.textContent = "🌙";
-    } else {
-        toggleIcon.textContent = "🌞";
-    }
-}
+// The theme class is already set by the inline script in <head>; just match the icon.
+toggleIcon.textContent = document.documentElement.classList.contains("dark-mode") ? "🌙" : "🌞";
