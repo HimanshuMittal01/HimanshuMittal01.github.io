@@ -1,7 +1,7 @@
 ---
 layout: base.html
-permalink: /archive/
-title: Archive · Himanshu Mittal
+permalink: /projects/
+title: Projects · Himanshu Mittal
 description: "Things Himanshu Mittal built, tried, and kept around: side projects, internships, hackathons and unfinished things."
 css:
 - /assets/css/home.css
@@ -10,11 +10,11 @@ css:
 <div class="home archive-page">
     <section class="home-section">
         <div class="home-inner">
-            <h1 class="visually-hidden">Archive</h1>
+            <h1 class="visually-hidden">Projects</h1>
 
             <ol class="archive-list">
-                {% for s in breadth.scraps %}
-                <li class="archive-item">
+                {% for s in breadth.scraps reversed %}
+                <li class="archive-item" id="{{ s.title | slugify }}">
                     <div class="archive-head">
                         <h2 class="archive-name">{{ s.title | escape }}</h2>
                         <p class="archive-year">{{ s.year }}</p>

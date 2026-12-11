@@ -19,39 +19,23 @@ css:
                     I am interested in agent foundations and control research.
                     Previously built <a href="https://aws.amazon.com/marketplace/pp/prodview-zcm5kdvmeeqgu" target="_blank" rel="noopener">industrial optimization systems</a> and a <a href="https://www.pinscope.ai/" target="_blank" rel="noopener">venture-backed hardware-AI startup</a>.
                 </p>
-                <div class="hero-social">{% include "partials/_social.html" %}</div>
+                <p class="hero-lede">
+                    I&rsquo;ve primarily worked in small, high-agency settings and have been fortunate to be part of the founding engineering teams at
+                    <a href="https://www.datakalp.com/" target="_blank" rel="noopener">Datakalp</a>,
+                    <a href="https://www.vecv.in/" target="_blank" rel="noopener">VECV</a>,
+                    <a href="https://www.ripik.ai/" target="_blank" rel="noopener">Ripik AI</a>,
+                    <a href="https://www.pinscope.ai/" target="_blank" rel="noopener">Faradworks</a>, and
+                    <a href="https://solumn.ai/" target="_blank" rel="noopener">Solumn AI</a>.
+                    Over time, I&rsquo;ve developed a systems-thinking approach to navigating ambiguity and building things from scratch.
+                    I love building.
+                </p>
+                <div class="hero-actions">
+                    <a class="hero-button hero-button--primary" href="/projects/">See projects</a>
+                    <a class="hero-button" href="/philosophy/">Philosophy</a>
+                </div>
             </div>
             <img class="hero-portrait" src="/assets/images/himanshu.jpg" alt="{{ bio.name }}"
                  width="900" height="1200" loading="eager" decoding="sync">
         </div>
     </section>
-
-    <!-- 2. Selected work: the long-form pieces only. The breadth used to sit here as a
-         five-tile strip; five of thirty-three reads as five projects, not as a
-         fourteen-year run, so all of it lives at /archive/ behind the nav link.
-         TODO(asset): add `asset` + `assetAlt` (product screenshot, system diagram, PCB/Pinscope shot).
-         Cards render without a media plate until a real asset exists. Do not stand in a placeholder image. -->
-    <section class="home-section featured">
-        <div class="home-inner">
-            <div class="featured-grid">
-                {% for story in featured %}
-                {% assign post = collections.post | where: "url", story.url | first %}
-                {% if story.url %}<a class="story" href="{{ story.url }}">{% else %}<article class="story">{% endif %}
-                    <div class="story-text">
-                        <p class="story-project"><span>{{ story.meta }}</span>{% if story.url %}<span class="story-arrow" aria-hidden="true">&rarr;</span>{% endif %}</p>
-                        <h3 class="story-headline">{{ post.data.title | default: story.headline }}</h3>
-                        <p class="story-summary">{{ post.data.summary }}</p>
-                        {% unless story.url %}<span class="story-cue story-cue--pending">{{ story.note }}</span>{% endunless %}
-                    </div>
-                    {% if story.asset %}
-                    <div class="story-media"><img src="{{ story.asset }}" alt="{{ story.assetAlt }}"></div>
-                    {% endif %}
-                {% if story.url %}</a>{% else %}</article>{% endif %}
-                {% endfor %}
-            </div>
-
-            <a class="section-cue" href="/writing/">More writing &rarr;</a>
-        </div>
-    </section>
-
 </div>

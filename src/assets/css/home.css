@@ -133,6 +133,8 @@ body:has(.home) .main-content {
     color: var(--ink-soft);
 }
 
+.hero-lede + .hero-lede { margin-top: 1rem; }
+
 /* the only links in running text on the page: underlined so they read as links, ink
    until hovered like every other link */
 .hero-lede a {
@@ -148,141 +150,34 @@ body:has(.home) .main-content {
     text-decoration-color: currentColor;
 }
 
-.hero-social {
+/* the hero's only exits: projects filled (the evidence comes first), philosophy outlined */
+.hero-actions {
     display: flex;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    font-size: 1.0625rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
 }
 
-.hero-social a {
-    color: var(--ink-faint);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.hero-social a:hover,
-.hero-social a:focus-visible { color: var(--ink); }
-
-/* ---------- 2. Featured writings ---------- */
-
-.featured-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
-}
-
-@media (max-width: 900px) {
-    .featured-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* the tint is the card. no border, no glass, no shadow — a plate of colour with
-   type on it, so a real screenshot can bleed into the right half later. */
-.story {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-    min-height: clamp(14rem, 24vh, 17rem);
-    background: var(--paper-2);
-    text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    transition: filter 0.4s ease, transform 0.4s ease;
-}
-
-.story:has(.story-media) { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
-
-.story-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding: clamp(1.5rem, 2.6vw, 2.25rem);
-}
-
-/* The two cards are one surface, not two colours. A warm card next to a cool one
-   asks the reader to find a difference that is not there, and at this size the wash
-   competed with the archive tiles below, where the colour is doing real work as a
-   stand-in for a missing thumbnail. Hierarchy here comes from scale and the serif. */
-.story {
-    border: 1px solid var(--line-soft);
-    transition: border-color 0.35s ease, background-color 0.35s ease;
-}
-
-.story:hover,
-.story:focus-visible { border-color: var(--ink); }
-
-@media (prefers-reduced-motion: no-preference) {
-    a.story:hover { transform: translateY(-3px); }
-}
-
-a.story:hover,
-a.story:focus-visible { filter: brightness(0.98); }
-
-.story-media { overflow: hidden; }
-.story-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-.story-project {
-    margin: 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--ink) 55%, transparent);
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-}
-
-/* the whole card is the link, so one arrow in the corner replaces a "Read the story" line */
-.story-arrow {
-    font-size: 1.125rem;
-    letter-spacing: 0;
-    line-height: 1;
-    color: var(--ink-faint);
-    transition: color 0.35s ease, transform 0.35s ease;
-}
-
-a.story:hover .story-arrow,
-a.story:focus-visible .story-arrow { color: var(--accent); }
-
-@media (prefers-reduced-motion: no-preference) {
-    a.story:hover .story-arrow { transform: translateX(4px); }
-}
-
-/* serif here: these are headlines from written pieces, not interface labels */
-.home .story-headline {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.005em;
-    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-    line-height: 1.2;
-    margin: 0.25rem 0 0;
-    max-width: 20ch;
-    color: var(--ink);
-}
-
-/* the post's own summary, pinned to the foot of the card */
-.story-summary {
-    margin: auto 0 0;
-    padding-top: 1.5rem;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-}
-
-.story-cue {
-    font-size: 0.875rem;
+.hero-button {
+    padding: 0.75rem 1.4rem;
+    border: 1px solid var(--ink);
+    font-size: 0.9375rem;
     font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
-.story-cue--pending {
-    color: color-mix(in srgb, var(--ink) 55%, transparent);
-    font-weight: 400;
-}
+/* .home + [href] so these outrank .home a[href] { color: inherit } above */
+.home .hero-button[href]:hover,
+.home .hero-button[href]:focus-visible { color: var(--accent); border-color: var(--accent); }
 
-/* ---------- /archive/ — the same furniture, one long column ---------- */
+.home .hero-button--primary[href],
+.home .hero-button--primary[href]:visited { background: var(--ink); color: var(--paper); }
+
+.home .hero-button--primary[href]:hover,
+.home .hero-button--primary[href]:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+/* ---------- /projects/ — the same furniture, one long column ---------- */
 
 .archive-list {
     list-style: none;
@@ -346,9 +241,4 @@ a.story:focus-visible .story-arrow { color: var(--accent); }
 
 .archive-link:hover { border-color: var(--ink); }
 
-.archive-page .section-cue,
-.featured-grid + .section-cue { margin-top: clamp(2.5rem, 6vh, 4rem); display: inline-block; }
-
-/* under the cards it sits at the right edge of the grid, where it used to sit
-   beside the section label */
-.featured-grid + .section-cue { display: block; width: fit-content; margin-left: auto; }
+.archive-page .section-cue { margin-top: clamp(2.5rem, 6vh, 4rem); display: inline-block; }

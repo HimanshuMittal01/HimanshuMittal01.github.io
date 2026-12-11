@@ -14,7 +14,7 @@ css:
             <h1 class="visually-hidden">Writing</h1>
 
             <ol class="archive-list">
-                {% for post in collections.post %}
+                {% for post in collections.post reversed %}
                 <li class="archive-item post-card{% if post.data.archived %} archived-hidden{% endif %}">
                     <div class="archive-head">
                         <h2 class="archive-name"><a href="{{ post.data.link | default: post.url }}"{% if post.data.link %} target="_blank" rel="noopener"{% endif %}>{{ post.data.title }}</a></h2>

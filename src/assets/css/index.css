@@ -109,6 +109,9 @@ html {
    on the site lines up: the wrapper is the wide grid, the prose inside it is the
    reading measure. */
 .main-content {
+	/* on a page shorter than the window, main takes the spare height so the footer
+	   still sits at the bottom without space-between pushing the content down */
+	flex-grow: 1;
 	padding: 0 var(--gutter);
 	margin: 1.5em auto;
 	width: 100%;
@@ -395,58 +398,6 @@ header {
 	color: var(--ink-faint);
 }
 
-/* ---------- Previous / next ----------
-   The whole block is the link, not just the title, so the target is a card-sized
-   hit area rather than a line of text. */
-
-.post-nav {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1px;
-	max-width: 36rem;
-	margin: 4rem 0 2rem;
-	border-top: 1px solid var(--line-soft);
-	background: var(--line-soft);
-}
-
-@media (max-width: 640px) {
-	.post-nav { grid-template-columns: minmax(0, 1fr); }
-}
-
-.post-nav-link {
-	display: flex;
-	flex-direction: column;
-	gap: 0.4rem;
-	padding: 1.25rem 1.25rem 1.5rem;
-	background: var(--paper);
-	text-decoration: none;
-	transition: background-color 0.3s ease;
-}
-
-/* a single child should not be stretched across both columns */
-.post-nav-link:only-child { grid-column: span 1; }
-
-.post-nav-next { text-align: right; align-items: flex-end; }
-
-.post-nav-link:hover,
-.post-nav-link:focus-visible { background: var(--paper-2); }
-
-.post-nav-dir {
-	font-size: 0.75rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--ink-faint);
-}
-
-.post-nav-title {
-	font-size: 0.9375rem;
-	line-height: 1.4;
-	color: var(--ink);
-	text-wrap: pretty;
-}
-
-.post-nav-link:hover .post-nav-title { color: var(--accent); }
-
 /* ---------- The vertical index ----------
    A post keeps its reading measure and hands the empty right column to a list of
    its own sections: dashes at rest, titles on hover, the current one marked. */
@@ -470,7 +421,6 @@ body:has(.prose) .main-content {
 }
 
 body:has(.prose) .prose { grid-column: 2; grid-row: 1; }
-body:has(.prose) .post-nav { grid-column: 2; }
 
 /* the column stretches and the list inside it is what sticks. Safari gives a
    start-aligned grid item a containing block its own height, so sticky on the item

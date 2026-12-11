@@ -6,7 +6,5 @@ layout: base.html
     <h1>{{ title | default: "My Blog" }}</h1>
     {{ content }}
 
-    <p class="prose-signoff"><em>See clearly. Build accordingly.</em></p>
+    {% unless signoff == false %}<p class="prose-signoff"><em>See clearly. Build accordingly.</em></p>{% endunless %}
 </article>
-
-{% include "partials/_paginate.html" %}

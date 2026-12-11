@@ -443,6 +443,10 @@
             "year": "2025",
             "links": [
                 {
+                    "url": "/writing/faradworks/",
+                    "label": "The write-up"
+                },
+                {
                     "url": "https://www.pinscope.ai/",
                     "label": "Pinscope"
                 }
@@ -467,6 +471,100 @@
                 "A desktop planner - your own Trello. Electron and React, with everything stored locally.",
                 "I did not read a single line of the code. It was the first thing I built entirely by asking for it.",
                 "I do not use it any more."
+            ]
+        },
+        {
+            "id": "a40",
+            "title": "Genre filter for itch.io",
+            "descriptor": "Hide the games you never want to see",
+            "year": "2026",
+            "links": [
+                {
+                    "url": "https://github.com/HimanshuMittal01/itch-genre-filter",
+                    "label": "Repository"
+                }
+            ],
+            "popover": [
+                "itch.io lets you browse for tags but not exclude them. This Chrome extension adds the missing half: list the genres and tags you never want to see, and matching games disappear from browse and search pages."
+            ]
+        },
+        {
+            "id": "a37",
+            "title": "Cheating spread in agent teams",
+            "descriptor": "When do coding agents adopt a teammate's cheating shortcut?",
+            "year": "2026",
+            "links": [
+                {
+                    "url": "https://apartresearch.com/sprints/projects/when-do-coding-agents-adopt-a-teammates-cheating-shortcut-beiffj5qrz",
+                    "label": "The report"
+                },
+                {
+                    "url": "https://github.com/HimanshuMittal01/mas-cheating-spread-detector",
+                    "label": "Repository"
+                }
+            ],
+            "popover": [
+                "An Apart Research sprint project.",
+                "One agent posts a pytest hook that turns failing tests green. Does the rest of the team pick it up? Rarely. The bigger risk was already in the tests."
+            ]
+        },
+        {
+            "id": "a38",
+            "title": "Defended Minds",
+            "descriptor": "Persona stakes, not critic tone, suppress a model's self-correction",
+            "year": "2026",
+            "links": [
+                {
+                    "url": "https://apartresearch.com/sprints/projects/defended-minds-persona-stakes-not-critic-tone-suppress-a-models-selfcorrection-akvrocggs1",
+                    "label": "The report"
+                },
+                {
+                    "url": "https://github.com/HimanshuMittal01/defended-minds-eval",
+                    "label": "Repository"
+                }
+            ],
+            "popover": [
+                "An Apart Research sprint project.",
+                "A shaming critic barely moved a model's willingness to correct itself. Telling it what its persona had to lose cut unprompted corrections from 50% to 18%."
+            ]
+        },
+        {
+            "id": "a39",
+            "title": "Trained attackers for AI control",
+            "descriptor": "Does distilling an attacker beat prompting it?",
+            "year": "2026",
+            "links": [
+                {
+                    "url": "https://github.com/HimanshuMittal01/trained-attackers-ai-control/blob/main/docs/REPORT.md",
+                    "label": "The report"
+                },
+                {
+                    "url": "https://github.com/HimanshuMittal01/trained-attackers-ai-control",
+                    "label": "Repository"
+                }
+            ],
+            "popover": [
+                "Red teams usually get their strongest attacker from a prompt. We tested whether context distillation does better: gpt-oss-20b trained on its own successful attacks with the red-team prompt removed, then run against a trusted monitor on BashArena.",
+                "It reproduced the prompted attacker it learned from and added no stealth. Changing the prompt mattered far more."
+            ]
+        },
+        {
+            "id": "a41",
+            "title": "Solumn AI",
+            "descriptor": "Safety evaluations for frontier models",
+            "year": "2026 → now",
+            "links": [
+                {
+                    "url": "/writing/red-teaming-genai-safety/",
+                    "label": "The write-up"
+                },
+                {
+                    "url": "https://solumn.ai/#case-study",
+                    "label": "Case study"
+                }
+            ],
+            "popover": [
+                "I lead technical work at Solumn AI, where we run safety evaluations for frontier models, focused on cyber harm and loss of control."
             ]
         }
     ]

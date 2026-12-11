@@ -1,4 +1,4 @@
-/* Footer. Icons only. Nothing here asks the visitor for anything. */
+/* Footer: one line on how to reach him, then the icons. The only contact on the site. */
 
 .footer {
     width: 100%;
@@ -23,8 +23,14 @@
     gap: 1.75rem;
 }
 
+.footer-note {
+    margin: 0 0 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+}
+
 .footer-social-links a {
-    color: var(--ink-faint);
+    color: var(--ink);
     text-decoration: none;
     font-size: 1.125rem;
     transition: color 0.3s ease;
@@ -32,6 +38,6 @@
 
 .footer-social-links a:hover,
 .footer-social-links a:focus-visible {
-    color: var(--text-color);
+    color: var(--accent);
 }
 
