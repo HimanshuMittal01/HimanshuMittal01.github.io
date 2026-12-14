@@ -480,6 +480,10 @@
             "year": "2026",
             "links": [
                 {
+                    "url": "https://chromewebstore.google.com/detail/genre-filter-for-itchio/ondfenpfpihdbcekenmmnalbpfbfcggh",
+                    "label": "Chrome Web Store"
+                },
+                {
                     "url": "https://github.com/HimanshuMittal01/itch-genre-filter",
                     "label": "Repository"
                 }
