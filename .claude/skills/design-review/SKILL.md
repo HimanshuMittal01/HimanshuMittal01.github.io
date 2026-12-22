@@ -27,7 +27,9 @@ Three sizes per page per theme:
 Long pages are cut at the bottom of the shot; don't claim anything about what is
 below it.
 
-The narrow set is 500px — the floor headless Chrome honours — so it catches reflow
+Screenshots come from Zen (headless, throwaway profile), falling back to Chrome or
+Playwright's Chromium; set `SHOOT_BROWSER` to force one. The narrow set is 500px —
+the floor headless Chrome honours, kept for every browser — so it catches reflow
 but is not a real phone. Anything below 500px, or any touch behaviour, has to be
 checked in a real browser; don't report a phone finding from these images.
 

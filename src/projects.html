@@ -2,28 +2,60 @@
 layout: base.html
 permalink: /projects/
 title: Projects · Himanshu Mittal
-description: "Things Himanshu Mittal built, tried, and kept around: side projects, internships, hackathons and unfinished things."
+description: "Things Himanshu Mittal built, tried, and kept around: AI safety research, industrial systems, a startup, and side projects since 2012."
 css:
 - /assets/css/home.css
+- /assets/css/projects.css
+labels:
+    research: Research
+    industry: Industry
+    startup: Startup
+    side: Side project
 ---
 
-<div class="home archive-page">
+<div class="home archive-page projects-page">
     <section class="home-section">
         <div class="home-inner">
             <h1 class="visually-hidden">Projects</h1>
 
-            <ol class="archive-list">
+            <h2 class="projects-heading">Selected</h2>
+            <ol class="featured-grid">
+                {% assign featured = breadth.scraps | where: "featured" | sort: "featured" %}
+                {% for s in featured %}
+                <li class="featured-card">
+                    <p class="featured-meta"><span class="tag tag--{{ s.tag }}">{{ labels[s.tag] }}</span><span>{{ s.year }}</span></p>
+                    <h3 class="featured-title">{{ s.title | escape }}</h3>
+                    <p class="featured-result">{{ s.result | escape }}</p>
+                    <div class="featured-actions">
+                        {% for l in s.links %}{% assign lscheme = l.url | slice: 0, 4 %}<a class="pill-button{% if forloop.first %} pill-button--primary{% endif %}" href="{{ l.url }}"{% if lscheme == "http" %} target="_blank" rel="noopener"{% endif %}>{{ l.label }} {% if lscheme == "http" %}&#8599;{% else %}&#8594;{% endif %}</a>{% endfor %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+
+            <h2 class="projects-heading">Everything, newest first</h2>
+            <div class="filter-row" role="group" aria-label="Show projects">
+                <button class="pill-button pill-button--primary" aria-pressed="true" data-filter="all">All <span>{{ breadth.scraps.size }}</span></button>
+                {% for label in labels %}{% assign n = breadth.scraps | where: "tag", label[0] | size %}
+                <button class="pill-button" aria-pressed="false" data-filter="{{ label[0] }}"><i class="dot dot--{{ label[0] }}" aria-hidden="true"></i>{{ label[1] }} <span>{{ n }}</span></button>
+                {% endfor %}
+            </div>
+
+            <ol class="project-rows">
                 {% for s in breadth.scraps reversed %}
-                <li class="archive-item" id="{{ s.title | slugify }}">
-                    <div class="archive-head">
-                        <h2 class="archive-name">{{ s.title | escape }}</h2>
-                        <p class="archive-year">{{ s.year }}</p>
-                    </div>
-                    <div class="archive-body">
-                        <p class="archive-desc">{{ s.descriptor | escape }}</p>
-                        {% for p in s.popover %}<p>{{ p | escape }}</p>{% endfor %}
-                        {% for l in s.links %}{% assign lscheme = l.url | slice: 0, 4 %}<a class="archive-link" href="{{ l.url }}"{% if lscheme == "http" %} target="_blank" rel="noopener"{% endif %}>{{ l.label }} {% if lscheme == "http" %}&#8599;{% else %}&#8594;{% endif %}</a>{% endfor %}
-                    </div>
+                <li data-tag="{{ s.tag }}" id="{{ s.title | slugify }}">
+                    <details>
+                        <summary>
+                            <span class="row-year">{{ s.year }}</span>
+                            <span class="row-title">{{ s.title | escape }}</span>
+                            <span class="row-desc">{{ s.descriptor | escape }}</span>
+                            <span class="tag tag--{{ s.tag }}">{{ labels[s.tag] }}</span>
+                        </summary>
+                        <div class="archive-body row-body">
+                            {% for p in s.popover %}<p>{{ p | escape }}</p>{% endfor %}
+                            {% for l in s.links %}{% assign lscheme = l.url | slice: 0, 4 %}<a class="archive-link" href="{{ l.url }}"{% if lscheme == "http" %} target="_blank" rel="noopener"{% endif %}>{{ l.label }} {% if lscheme == "http" %}&#8599;{% else %}&#8594;{% endif %}</a>{% endfor %}
+                        </div>
+                    </details>
                 </li>
                 {% endfor %}
             </ol>
@@ -32,3 +64,21 @@ css:
         </div>
     </section>
 </div>
+
+<script>
+    (() => {
+        const buttons = document.querySelectorAll(".filter-row button");
+        const rows = document.querySelectorAll(".project-rows li");
+        buttons.forEach(b => b.addEventListener("click", () => {
+            buttons.forEach(x => {
+                const on = x === b;
+                x.setAttribute("aria-pressed", on);
+                x.classList.toggle("pill-button--primary", on);
+            });
+            rows.forEach(r => r.hidden = b.dataset.filter !== "all" && r.dataset.tag !== b.dataset.filter);
+        }));
+        // a link to /projects/#some-entry opens that entry
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.querySelector("details")?.setAttribute("open", "");
+    })();
+</script>

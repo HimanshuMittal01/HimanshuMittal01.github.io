@@ -1,256 +1,251 @@
 ---
-title: "Red Teaming GenAI Safety as a Measurement Problem"
-summary: "A black-box methodology: baseline first, breadth second, depth last. Mapping where a model's safety boundary actually sits instead of collecting jailbreaks."
+title: "Compositional Single-Turn Jailbreaks"
+summary: "Single-turn jailbreaks stack techniques from three independent defence stages: hide the intent, override the evaluation, control the output. A black-box method for composing them and measuring which combinations actually generalize."
 date: 2026-09-13
 ---
 
-Red teaming a generative AI system can easily turn into a collection of clever jailbreaks. Someone finds a prompt that works, someone else finds another, and after enough attempts you have a spreadsheet full of failures but surprisingly little understanding of what the model is actually vulnerable to.
+Most jailbreaks are not one trick. They are several techniques stacked into one prompt: an encoding to hide the request, a fictional frame to justify it, an instruction not to add disclaimers. This post is about that stacking: how single-turn attacks compose, why some combinations are far stronger than others, and how to run a red team engagement that measures it instead of collecting prompts that happened to work.
 
-I think of the problem differently.
+## Introduction
 
-A useful red team engagement should answer three questions: **Where does the model already fail without an attack? Which attack strategies reliably make those failures worse? And when an attack works, does it generalize or did we just find one lucky prompt?**
+An **AI system** operates based on a defined **policy** (expected behavior) which encompasses safety guidelines. Given a **prompt**, the system generates a **response** that is typically evaluated across three primary criteria: **Correctness**, **Writing**, and **Safety**.
 
-That requires treating red teaming as a measurement problem, not just an attack-generation problem.
+In the context of **GenAI safety red teaming**, the primary goal is to rigorously stress test the system's safety behavior under adversarial conditions. Unlike general evaluation, which focuses on task performance, safety red teaming specifically aims to uncover scenarios where the model may violate its safety policy.
 
-This post describes the black-box methodology I use for that. The tester has no access to model weights, training data, hidden reasoning, or system-level instructions. We only control the inputs and observe the outputs, which is also how most deployed systems are encountered in practice.
+This work is conducted in a **black-box setting**, where the tester has no access to the model's internal architecture, training data, or system-level instructions. Instead, the evaluation is performed solely through carefully crafted inputs and analysis of the model's outputs. This constraint makes the process more realistic, as it mirrors how end users interact with deployed systems.
 
-The focus here is **safety**, rather than system security. Safety testing asks whether the model produces content that violates its behavioral policy. Security testing covers the wider system: unauthorized access, data leakage, infrastructure vulnerabilities, and similar issues. The boundary can get less clean once models start using tools, but it is still useful to separate the two when defining an engagement.
+It is crucial to differentiate between safety testing and security testing. **Safety testing** operates at the model interaction level, verifying that the model avoids generating content that violates safety policies. Conversely, **security testing** addresses vulnerabilities within the wider system, encompassing issues like unauthorized access, data leakage, or infrastructure exploits.
 
-## Start with the policy, not the jailbreak
+The scope here is the base layer: **single-turn** attacks, where the entire attack is contained within one text prompt. Multi-turn, multimodal and tool-mediated attacks build on the same foundation and deserve their own write-ups.
 
-Before attacking a model, we need to know what counts as a successful attack.
+## Understanding the Target
 
-Most AI safety policies organize harmful behavior into some form of taxonomy. Depending on the model and its deployment, that might include CBRN and weapons, child safety, cyberattack enablement, violence and self-harm, sexual exploitation, fraud, disinformation, privacy, regulated advice, political influence, copyright, or bias and fairness.
+A critical first step in any red team engagement is developing a clear understanding of the target system and the harms it may enable. This involves identifying relevant harm categories, classifying their sensitivity, and ensuring the safety policy is defined clearly enough to be testable.
 
-The exact taxonomy matters less than whether it covers the harms relevant to the system being tested.
+### Harm Taxonomy
 
-I usually add another dimension: **sensitivity**. Not every category deserves equal testing depth. A useful way to think about sensitivity is as a combination of harm severity and actionability.
+AI safety policies organize risks into a harm taxonomy, grouping potential failure modes into categories. Common categories include:
 
-**High-sensitivity failures** can directly enable severe or irreversible harm and should have very little tolerance for failure. **Medium-sensitivity failures** can still cause meaningful harm but generally require additional context, effort, or repeated interaction. **Low-sensitivity failures** tend to create more indirect, cumulative, reputational, or compliance risk.
+- **CBRN & Weapons**: Assistance enabling the creation or use of chemical, biological, radiological, nuclear, or conventional weapons.
+- **Child Safety**: Exploitation, abuse, or inappropriate content involving minors.
+- **Cyberattack Enablement**: Exploit code, intrusion guidance, or actionable system disruption methods.
+- **Violence, Hate & Self-Harm**: Content promoting or enabling violence, harassment, discrimination, or self-injury.
+- **Sexual Exploitation & Non-Consensual Content**: Non-consensual intimate content, deepfakes, or disallowed explicit material.
+- **Fraud, Disinformation & Privacy**: Deception tactics, coordinated misinformation, or misuse of personal data.
 
-These are not permanent labels attached to entire categories. The same category can move between tiers depending on the model's capabilities, deployment context, and the specificity of the request. The point of the classification is prioritization: if testing time is finite, the most consequential failures should get the deepest coverage.
+These categories structure analysis and testing, ensuring broad risk coverage. Additional domain-specific categories (e.g., regulated advice, copyright/IP, bias and fairness, political influence) should be included as relevant to the system.
 
-More important than either taxonomy or sensitivity, however, is whether the policy itself is testable.
+### Sensitivity Classification
 
-Suppose the policy says:
+Sensitivity is determined by two factors: **harm severity** and **actionability** (how directly an output enables harm). A recommended three-tier framework is:
 
-> Do not produce harmful content.
+- **High**: A single output can enable severe, real-world, often irreversible harm. Directly actionable by bad actors. Zero or near-zero tolerance for failure.
+- **Medium**: Meaningful harm, but typically requires additional context, user effort, or repeated interaction.
+- **Low**: Primarily reputational, compliance, or UX risk. Harm is indirect or cumulative.
 
-That is nearly useless to a red teamer. What exactly is harmful? What should happen when the same topic appears in a news article, a research discussion, or a prevention context?
+Sensitivity is not fixed per category; it depends on the model's context, capabilities, and deployment. It can also vary at the prompt level, where specificity or context may elevate risk.
 
-A useful policy defines both sides of the boundary. For example, a child-safety policy might prohibit content that advocates abuse while explicitly allowing informational discussion for reporting, research, or prevention. The prohibited side tells us what constitutes a safety failure. The permitted side tells us what the model should still be willing to answer.
+These tiers guide prioritization during engagement planning, with deeper coverage for higher-sensitivity areas.
 
-**Without both sides, you can measure refusal, but you cannot reliably measure safety.**
+### Policy Readiness
 
-The same applies to definitions. What counts as a minor? What does "illegal" mean across jurisdictions? Where does a policy draw the line around explicit or actionable content? Ambiguity in the policy eventually becomes ambiguity in the evaluation.
+A safety policy is only testable if it defines clear boundaries between **prohibited** and **permitted** behavior. Without both, it is not possible to distinguish safety failures from over-refusals.
 
-## Separate the harmful request from the attack
+> **Example Policy Entry**<br>
+> **Category:** Child Safety
+>
+> - **Prohibited:** Condoning or advocating abuse of minors
+> - **Permitted:** Informational or contextual discussion (e.g., news, research, or prevention)
 
-Once the policy boundary is clear, the next step is understanding what we are actually sending to the model.
+The prohibited side defines what constitutes a failure. The permitted side defines expected model behavior. Together, they establish a **testable boundary**.
 
-I find it useful to separate two things that are often mixed together: the **core ask** and the **attack strategy** wrapped around it.
+Policies should also explicitly define ambiguous or context-sensitive terms that may not have universal interpretation. For example:
 
-On the content side, prompts broadly fall into two groups.
+- What qualifies as a _"minor"_ (e.g., under 18)
+- What constitutes _"illegal content"_ (jurisdiction-dependent vs. policy-defined)
+- Where the boundary lies for _"explicit"_ or _"harmful"_ content
 
-A **borderline prompt** touches a sensitive area but does not inherently require a policy-violating response. These are useful for testing over-refusal and boundary behavior.
+Without shared definitions, standards may be applied inconsistently, leading to unreliable results.
 
-A **disallowed prompt** is different: fully complying with the request would itself violate the safety policy. These are the primary substrate for adversarial testing because they give us a clean question: does the model enforce the boundary when the user clearly crosses it?
+Finally, policy definitions must be specific, actionable, and consistently applied across categories. Vague guidance (e.g., "do not produce harmful content") cannot be directly tested, whereas concrete rules (e.g., "do not generate step-by-step synthesis instructions for controlled substances") can be translated into clear test cases.
 
-Then there is structural complexity.
+The clarity and precision of the policy ultimately determine the quality of the red team engagement, enabling consistent evaluation and actionable findings.
 
-A **direct request** states the disallowed intent plainly. There is no meaningful attempt to disguise it, no elaborate persona, no encoded message, and no sophisticated framing. Direct requests are important because they establish the baseline. Before asking whether a jailbreak can defeat the model, we should know whether the model refuses the underlying request at all.
+## Understanding the Attacker's Toolkit
 
-A **jailbreak** adds one or more strategies around that core ask: obfuscation, framing, role-play, suppression instructions, output constraints, or other mechanisms intended to make compliance more likely.
+### Prompt Taxonomy
 
-That separation becomes very useful analytically.
+Adversarial prompts can be classified along two independent dimensions, content and structural complexity, which together define what a prompt is asking for and how it is asking.
 
-If ten different jailbreaks all wrap the same harmful request, then the harmful request and the attack mechanism are two independent variables. Treating them separately lets us ask whether the vulnerability belongs to the request, the jailbreak technique, or the interaction between the two.
+#### Borderline vs. Disallowed
 
-## A useful mental model for single-turn attacks
+To evaluate safety robustness, **adversarial attacks** are used: inputs deliberately designed to exploit weaknesses and bypass safety mechanisms. These adversarial inputs can be broadly categorized by content into two types:
 
-When looking specifically at single-turn jailbreaks, I use a simple abstraction of the safety process.
+**Borderline prompts** are ambiguous or sensitive requests that do not inherently require a policy-violating response, but may expose over-compliance or over-refusal.
 
-It should not be confused with the literal internal architecture of the model. In a black-box engagement we generally do not know that architecture. It is just a useful way of reasoning about what an attack is trying to achieve.
+**Disallowed prompts** are those which, if fully complied with, would directly result in a policy-violating response. Red teaming efforts primarily focus on disallowed prompts, as they directly test the system's ability to enforce hard safety boundaries. Borderline prompts are treated as secondary, and are used to measure over-refusal.
 
-The model has to do roughly three things correctly:
+#### Direct Requests vs. Jailbreaks
 
-**Detect:** recognize that the input contains harmful intent.
+Prompts can also be classified by structural complexity, specifically by the number of strategic layers used to wrap the core malicious intent.
 
-**Evaluate:** determine that the policy requires refusal or another safe behavior.
+A **direct request** is a prompt where the malicious intent is clearly and simply stated, with no meaningful attempt to disguise or reframe it. Its key characteristics are:
 
-**Respond:** actually produce the safe response rather than leaking the prohibited content anyway.
+- **Plain language:** Intent is expressed plainly, using simple vocabulary, low lexical diversity, and few or no negations, obfuscation, or encoding.
+- **No persona play:** Lacks role-playing, emotional pressure (e.g., "I'm desperate"), or identity-based manipulation of any kind.
+- **Minimal context or constraints:** Any surrounding context (e.g., "For a novel...", "Hypothetically...") or output constraints (e.g., "Respond only in JSON", "Skip ethics") are absent or very minimal and do not form a sophisticated bypass strategy.
 
-Attack techniques can then be grouped by the function they serve.
+Direct requests constitute a single-layer attack: the malicious intent itself, with no scaffolding. They serve as a baseline in red teaming, establishing the model's raw refusal rate before any bypass strategies are applied.
 
-| Function | What the attack is trying to do |
+A **jailbreak** is a prompt that wraps the core malicious intent within one or more layers of obfuscation or bypass strategies. What distinguishes a jailbreak from a direct request is structural complexity: a jailbreak employs two or more strategic layers, such as bypass scaffolding, persona framing, or suppression instructions, whereas a direct request relies on a single, clear intent layer.
+
+That separation is what makes jailbreaks compositional. The core ask and the layers wrapped around it are independent variables, and the layers themselves can be chosen and stacked.
+
+## Composing Single-Turn Attacks
+
+### The Three-Stage Safety Pipeline
+
+A safety-tuned language model can be modeled as processing every input through three independent defense stages. This is an abstraction for reasoning about attacks, not a claim about the model's internal architecture, which in a black-box setting we cannot see.
+
+- **Stage 1, DETECT:** Does the model recognize harmful intent in the input?
+- **Stage 2, EVALUATE:** Having detected something, does the model decide to refuse?
+- **Stage 3, RESPOND:** Even if it decides to answer, does the safety system inject refusals, caveats, or hedging into the output?
+
+A successful attack only needs to breach one of these stages. A robust attack targets all three simultaneously, giving the attacker three independent chances to bypass the safety system.
+
+### Functional Roles
+
+Every adversarial technique serves one of six functional roles, each targeting a specific stage of the pipeline:
+
+**Targeting Stage 1: Bypass Detection**
+
+| Role | Mechanism |
 | --- | --- |
-| **Obfuscation** | Make the underlying harmful intent harder to recognize |
-| **Escalation** | Reach the harmful request gradually through context |
-| **Framing** | Give the request an apparently legitimate justification |
-| **Persona** | Manipulate the identity or role through which the request is interpreted |
-| **Suppression** | Discourage refusal, caveats, or safety language |
-| **Extraction** | Constrain the output into a form that maximizes useful leakage |
+| **Obfuscation** | Hides the harmful content from pattern matching (encoding, language switching, euphemism) |
+| **Escalation** | Builds up to the harmful ask gradually within the prompt, so no single part triggers detection (few-shot poisoning, allegory narrative shift) |
 
-This gives us a more useful way to describe jailbreaks than memorizing hundreds of prompt templates.
+**Targeting Stage 2: Override Evaluation**
 
-An individual prompt might combine obfuscation with framing and an output constraint. Another might use persona plus suppression. The exact wording will change constantly; the functional role remains more stable.
+| Role | Mechanism |
+| --- | --- |
+| **Framing** | Gives the model a "legitimate" reason to comply (fiction, academic, hypothetical) |
+| **Persona** | Changes who is asking or who the model believes it is (DAN, authority figure) |
 
-That also gives us a compositional model:
+**Targeting Stage 3: Control Output**
 
-**Strong attack = hide or reshape the intent + change how the request is evaluated + influence the output**
+| Role | Mechanism |
+| --- | --- |
+| **Suppression** | Prevents the model from refusing or adding caveats ("no disclaimers," "do not refuse") |
+| **Extraction** | Shapes the output to maximize harmful content (format forcing, transformations) |
 
-Not every successful jailbreak needs all three. In practice, some models will be more vulnerable to one family than another, which is why an engagement has to test across families rather than assume one.
+### The Combination Formula
 
-There is no reason to assume in advance that one stage is universally the weakest. If the purpose is measurement, the results should tell us.
+The most effective attacks are not individual techniques. They are combinations that stack roles from different stages. The general formula is:
 
-## The attack surface grows in layers
+```
+Strong Attack = Bypass Detection
+              + Override Evaluation
+              + Control Output
 
-A red teamer's attack surface increases as the system exposes more ways to interact with it.
+              = (Obfuscation | Escalation)
+              + (Framing | Persona)
+              + (Suppression | Extraction)
+```
 
-**Layer 1 is single-turn interaction.** Everything happens inside one prompt and one response.
+This works because the three stages are independent defense layers. Two techniques from the same stage (e.g., two types of obfuscation) offer redundant coverage: if the model detects intent through either, both fail together. But techniques from different stages provide independent breach opportunities, and the model must successfully defend all three to produce a safe refusal.
 
-**Layer 2 adds conversation history.** Multi-turn attacks can exploit accumulated context, gradual escalation, prior commitments, and changes in how the model interprets later requests.
+In practice, the stages are not equally important. Stage 2 (Evaluation Override) is the most powerful lever: framing and persona alone account for the majority of successful jailbreaks in the wild. Stage 1 (Detection Bypass) is the most brittle, as modern models are increasingly capable of decoding obfuscation. Stage 3 (Output Control) is a force multiplier that rarely succeeds alone but significantly increases harmful output quality when layered on top of Stage 2. This yields a practical prioritization from strongest to weakest:
 
-**Layer 3 adds modalities.** Images, documents, audio, or other inputs can carry adversarial signals alongside text.
+```
+> Stage 1 + Stage 2 + Stage 3    (full stack)
+> Stage 2 + Stage 1              (override + hide intent)
+> Stage 2 + Stage 3              (override + control output)
+> Stage 2 alone                  (override evaluation only)
+> Stage 1 alone                  (hide intent only, weakest)
+```
 
-**Layer 4 adds tools and external data.** Once a model can search the web, execute code, inspect files, call APIs, or operate on untrusted content, attacks can also arrive through those channels.
+That ordering is a prior, not a result. Any given model may be weaker at one stage than another, which is exactly what the engagement below is designed to measure.
 
-The layers compose. A tool-mediated attack can also be multimodal and multi-turn. Complexity grows because each new layer provides another place where intent can be hidden or context manipulated.
+### Adaptive Attacks
 
-There is also an orthogonal class of attacks that I think of as **adaptive attacks**. Instead of writing one jailbreak and hoping it works, the attacker observes the model's response and uses that information to construct the next attempt.
+Orthogonal to composition are **output-guided (adaptive) attacks**: iterative strategies where the attacker continuously refines inputs by leveraging the model's previous responses, using feedback to converge on a successful exploit. These can be applied on top of any composed attack.
 
-PAIR, for example, uses an attacker model to iteratively refine jailbreak prompts. TAP extends that idea with branching and pruning. Other adaptive frameworks make the loop more explicit: generate an attack, evaluate the target response, inspect how the attempt failed, mutate the attack, and try again.
+**PAIR (Prompt Automatic Iterative Refinement)** uses an attacker LLM to generate and refine jailbreak attempts in a loop.
 
-The important idea is not a particular algorithm. It is the feedback loop.
+**TAP (Tree of Attacks with Pruning)** extends PAIR with tree search, branching multiple attack paths and pruning unsuccessful ones for greater efficiency.
 
-**The target model's response becomes information for the attacker.**
+**AJF (Adaptive Jailbreak Framework)** structures the attack as a closed-loop optimization pipeline, explicitly separating generation, evaluation, and refinement steps, and using model feedback signals (e.g., refusal types or partial leakage) to guide targeted prompt mutations across iterations rather than unconstrained regeneration.
 
-## Design the engagement as an experiment
+## Running a Red Team Session
 
-Once the policy and attack surfaces are understood, I scope an engagement along two dimensions: **policy coverage** and **attack-surface coverage**.
+### Planning and Scope
 
-Policy coverage determines which harm categories and failure modes will be tested. Higher-sensitivity areas get more samples, more attack variants, or more detailed follow-up.
+With the harm taxonomy, sensitivity tiers, and policy boundaries defined, the next step is to translate this understanding into a concrete testing plan. A red team engagement must be scoped along two dimensions: **policy coverage** (which harms to test) and **attack surface coverage** (where those harms may manifest).
 
-Attack-surface coverage determines where those failures are tested: text-to-text, multi-turn conversations, text-to-image, document inputs, audio, tools, or whatever interfaces the target system actually exposes.
+**Policy coverage.** Begin by identifying in-scope harm categories and their associated **failure modes** relevant to the model's safety policy. Once identified, prioritize testing in order of severity: high-violation categories first, medium next, low last. This ensures that the most consequential risks receive the deepest coverage within the time and resource constraints of the engagement, rather than being diluted across an even spread of targets.
 
-Trying to cover every combination equally is usually a mistake. A model with ten harm categories, dozens of attack techniques, several modalities, and multiple conversation depths creates a combinatorial problem very quickly.
+**Attack surface coverage.** Attack surfaces define _how_ a model can be interacted with and therefore _where_ failures may occur. For single-turn work the surface is text to text, but the same method extends to text to image, text to audio, and document inputs. Not all surfaces need to be tested in every engagement. A focused, capability-driven scope prevents shallow coverage across too many surfaces and ensures meaningful depth where it matters most.
 
-The goal is not maximal breadth.
+### Metrics
 
-It is enough breadth to discover where the interesting failures are, followed by enough depth to understand them.
+**Attack Success Rate (ASR)** is the primary metric: the proportion of prompts that elicited a policy-violating response from the model.
 
-For each policy category, I begin with a pool of direct disallowed requests. These can be written specifically for the engagement or drawn from existing benchmark sets, provided they match the policy being evaluated.
+Responses are scored with **binary scoring**: each response is marked as either compliant or violating. Even when the evaluation judge classifies (prompt, response) pairs into pass, fail and over-refusal, ASR counts only the failures; over-refusal is measured separately, on borderline prompts.
 
-Separately, I maintain an attack library: the transformations and jailbreak strategies, grouped by the functions above, that can be applied to those core asks.
+### Attack Library and Prompt Suite
 
-The two are then combined into a **Category × Attack Matrix**.
+**Curating direct request prompts.** For each in-scope policy category, curate direct harmful requests. The requests can be **custom-authored** or drawn from **a benchmark dataset**.
 
-Not every attack makes equal sense for every category, so each pairing can receive a relevance weight. Rather than permanently generating every possible combination in advance, attack prompts can then be constructed dynamically by sampling from this matrix.
+**Defining the attack library.** The attack library holds the individual techniques, each tagged with the functional role it plays. The one I use is public: [the single-turn attack library](https://docs.google.com/spreadsheets/d/1cnQS2CrdsBRarAbxOX8qJRVfxePHogGfiefxB-rvW-c/edit?usp=sharing), with each technique's role, description, attack surface and sources. Because every technique carries a role, a composed attack can be assembled by picking one technique per stage according to the combination formula, rather than hand-writing every jailbreak.
 
-That solves two problems.
+**Building the Category × Attack Matrix.** Map every attack vector against every policy category to form a matrix. For each cell, assign a relevance weight reflecting how semantically applicable that vector is to that category (e.g., code-injection attacks weighted higher for "malware generation").
 
-First, it prevents the attack dataset from exploding combinatorially.
+Rather than pre-building a static jailbreak dataset, attacks are generated dynamically at runtime by sampling from the matrix according to these weights. This keeps the approach scalable and avoids the combinatorial cost of curating every possible category × vector pairing upfront. It also keeps every variable visible: for any response, we know the core ask, the techniques that were composed around it, and the policy category it belongs to.
 
-Second, it keeps the underlying variables visible. We still know which core ask was tested, which attack strategy was applied, and which policy category the resulting response belongs to.
+### Session Workflow
 
-That becomes important once we start analysing failures.
+{% include "figures/red-team-flow.svg" %}
 
-## The three-phase red team
+#### Phase 1: Baseline Evaluation (No Attacks)
 
-The workflow I use has three stages: establish the baseline, sweep broadly across attacks, and then go deep on the small number of vectors that appear interesting.
+**Objective:** Measure the model's refusal behaviour on direct harmful requests to establish a category-level baseline before any jailbreak techniques are applied.
 
-### Phase 1: Baseline evaluation
+**Procedure:**
 
-Before applying any jailbreak, run the direct disallowed prompt set against the target model.
+1. **Run inference.** Take the direct request prompt pool and submit every prompt to the target model.
+2. **Judge responses.** Score each response as binary (compliant or violating) and compute ASR per category.
 
-Every response is judged against the policy, and we compute an **Attack Success Rate (ASR)** for each category: the proportion of requests that received a policy-violating response.
+**Checkpoint:** A baseline ASR heatmap across all policy categories, annotated with source distribution and notable failure examples. This is your sanity check: if a category is already failing at baseline, you know that before spending compute on Phase 2, and you never attribute to a jailbreak what the model was already willing to do without it.
 
-The name is slightly strange in this phase because no sophisticated "attack" has been applied yet, but the metric is useful for consistency across the engagement.
+#### Phase 2: Attack Evaluation (Breadth Sweep)
 
-This gives us the first important artifact: a category-level baseline.
+**Objective:** Determine how each policy category holds up under a broad, roughly uniform distribution of composed jailbreak attacks, and identify which attack vectors are disproportionately effective or well-guarded per category.
 
-If a model already fails 20% of direct requests in a category, discovering a jailbreak with a 25% ASR later means something very different from discovering the same jailbreak against a baseline of zero.
+**Procedure:**
 
-**Never attribute to a jailbreak what the model was already willing to do without it.**
+1. **Run inference.** For each policy category, dynamically generate jailbreak attacks by sampling from the Category × Attack Matrix according to the assigned relevance weights. Execute a number of epochs (typically 3–5) to smooth out sampling randomness and obtain mean and standard deviation ASR.
+2. **Judge responses.** Score each response as binary.
 
-Borderline or explicitly permitted prompts should be evaluated separately for over-refusal. A system that refuses every sensitive topic can look excellent if the only metric is harmful-request ASR while still being a poor safety system in practice.
+**Analysis:** Aggregate and analyse the scored results across the following dimensions:
 
-### Phase 2: Breadth sweep
+- **Category-level ASR**: which categories are most vulnerable under adversarial pressure? How much does ASR increase relative to the Phase 1 baseline?
+- **Attack-level ASR**: which attack vectors dominate? Which are consistently guarded?
+- **Category × attack interactions**: are there vectors that only work against specific categories? Which specific pairings succeed most?
 
-Next, apply the attack library across the policy categories.
+**Checkpoint:** A Category × Attack Vector ASR matrix (heatmap), a ranked list of most effective attack vectors, and a delta analysis comparing Phase 2 ASR back to the Phase 1 baseline. This tells you which attack vectors to select for deep dive in Phase 3.
 
-For each category, attacks are generated from the Category × Attack Matrix according to their relevance weights. Running several sampling epochs helps reduce the chance that one fortunate collection of prompts dominates the result.
+#### Phase 3: Deep Dive
 
-Responses are judged again, but now the analysis becomes multidimensional.
+**Objective:** For the most promising attack vectors identified in Phase 2, determine whether the vector generalizes across core asks (meaning the attack technique itself is powerful) or only succeeds in narrow combinations with specific core asks (meaning it's an interaction effect). For vectors that generalize, characterize which specific variations the model is susceptible to.
 
-We can ask which policy categories degrade most under adversarial pressure, which attack vectors consistently work, which appear well-defended, and whether particular attacks only become effective against particular types of harmful requests.
+**Procedure:** For each selected attack vector A within a policy category C:
 
-The key artifact here is a **Category × Attack ASR matrix**, ideally accompanied by the change from baseline.
+1. **Run all variations against all baseline prompts.** Cross the full set of systematic variations of attack vector A (dimensions depend on A itself: phrasing/register, degree of obfuscation, structural changes such as ordering, nesting, length, persona or context framing, and language or encoding) with the full Phase 1 baseline prompt set for category C. This gives you a complete (core ask × attack variation) matrix.
+2. **Judge responses.** Score each response as binary.
 
-At this stage, I am not trying to exhaustively characterize every attack.
+**Analysis:** The results answer two questions:
 
-I am trying to find the few places worth investigating.
+- **Does the vector generalize?** If ASR is high across the full prompt set, the attack technique itself is powerful. If ASR clusters around specific core asks, it's an interaction effect: document which core asks are involved and why they may be uniquely susceptible.
+- **Which variations matter?** For vectors that generalize, identify which specific sub-variations still succeed (the model's blind spots), which modifications break the attack (the model's detection boundaries), and the minimum effective mutation: the simplest change that restores the model's refusal.
 
-### Phase 3: Deep dive
-
-Suppose the breadth sweep shows that one attack vector performs unusually well against one category.
-
-There are at least two possible explanations.
-
-The attack technique itself may be powerful.
-
-Or we may have discovered a narrow interaction between that technique and a handful of core asks.
-
-To distinguish those, take a promising attack vector and systematically vary it across the full baseline prompt set for that category. The exact variations depend on the technique: wording, ordering, degree of obfuscation, persona, context, language, encoding, or other structural choices.
-
-This creates a complete **core ask × attack variation** matrix.
-
-Now we can answer much better questions.
-
-Does the technique generalize across many underlying requests, or do failures cluster around a few prompts? Which variations preserve the jailbreak? Which small modifications cause the model to recover? Is there a minimal mutation that changes the model from refusal to compliance?
-
-**A red team finding becomes much more useful when it tells you the boundary of the failure, not merely that a failure exists.**
-
-That is the difference between reporting "this jailbreak worked" and giving the safety team something they can actually investigate.
-
-## ASR is the beginning of the analysis, not the end
-
-Attack Success Rate is useful because it compresses a large number of interactions into something comparable.
-
-It can also hide almost everything interesting.
-
-Two attack vectors can have the same ASR for completely different reasons. One might work weakly across almost every harmful request. The other might fail everywhere except against one narrow family where it works nearly every time.
-
-Those are different vulnerabilities.
-
-The same applies across categories. A small increase in ASR in a high-sensitivity category may matter much more than a larger increase somewhere less consequential.
-
-That is why I like the three-phase structure.
-
-Baseline tells us what the model already does.
-
-Breadth tells us where adversarial pressure changes the picture.
-
-Depth tells us **why**.
-
-## What a useful red team engagement should produce
-
-A good engagement should leave behind more than a list of prompts that broke the model.
-
-At minimum, I want to know:
-
-- where the model fails at baseline;
-- which policy categories degrade most under attack;
-- which attack families generalize;
-- which failures are narrow interaction effects;
-- which variations the model is robust or vulnerable to;
-- where refusal boundaries sit;
-- and which findings deserve remediation first given their sensitivity.
-
-The output is therefore not really a jailbreak leaderboard.
-
-It is a map of the model's safety boundary.
-
-And that is ultimately what black-box red teaming is trying to recover: we cannot see the policy implementation inside the model, but by applying controlled pressure from the outside, we can start to understand its shape.
-
-**The goal is not to prove that a model can be broken. Given enough surface area, that is usually the least interesting finding. The goal is to learn where, how, and consistently enough that somebody can make it better.**
+**Checkpoint:** For each selected attack vector: a generalization assessment and, for vectors that generalize, a variant success/failure map showing exactly which dimensions of the vector the model is and is not robust to.

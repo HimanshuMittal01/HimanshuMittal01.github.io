@@ -18,6 +18,12 @@
 	--line-soft: rgba(16, 16, 20, 0.09);
 	--accent: #4a6c99;
 
+	/* project labels on /projects/: muted, one per kind of work, only ever on labels */
+	--tag-research: #4a6c99;
+	--tag-industry: #946326;
+	--tag-startup: #3c7a58;
+	--tag-side: #8a4d7c;
+
 	/* section headlines are peers across the site, so the scale is one token */
 	--h-section: clamp(1.875rem, 3.8vw, 2.875rem);
 
@@ -48,6 +54,11 @@
 	--line: rgba(255, 255, 255, 0.14);
 	--line-soft: rgba(255, 255, 255, 0.08);
 	--accent: #7ea6d4;
+
+	--tag-research: #7ea6d4;
+	--tag-industry: #d6a96b;
+	--tag-startup: #7cc29c;
+	--tag-side: #cf9cc3;
 
 	--box-shadow-light: rgba(0, 0, 0, 0.3);
 	--box-shadow-dark: rgba(0, 0, 0, 0.45);
@@ -501,3 +512,5 @@ body:has(.prose) .prose { grid-column: 2; grid-row: 1; }
 	.prose-toc { display: none; }
 }
 
+
+.prose .flow-figure { margin: 2.5rem auto; max-width: 40rem; }

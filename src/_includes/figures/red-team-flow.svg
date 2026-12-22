@@ -1,0 +1,63 @@
+<figure class="flow-figure">
+<svg viewBox="0 0 680 744" role="img" aria-labelledby="flow-title" xmlns="http://www.w3.org/2000/svg">
+<title id="flow-title">The three-phase red team session: baseline evaluation, breadth sweep, deep dive, then an executive summary</title>
+<style>
+  .flow-figure svg { width: 100%; height: auto; display: block; font-family: var(--font-family); }
+  .ph { fill: var(--paper-2); stroke: var(--accent); stroke-width: 1.25; }
+  .ck { fill: none; stroke: var(--line); stroke-width: 1; }
+  .sel { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 4 3; }
+  .t1 { fill: var(--ink); font-size: 15px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+  .t2 { fill: var(--ink-soft); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; }
+  .note { fill: var(--ink-faint); font-size: 12.5px; }
+  .arr { stroke: var(--ink-faint); stroke-width: 1.5; fill: none; }
+  .dash { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+</style>
+<defs>
+  <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="var(--ink-faint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect class="ph" x="170" y="40" width="340" height="56" rx="8"/>
+<text class="t1" x="340" y="60">Phase 1: Baseline evaluation</text>
+<text class="t2" x="340" y="79">n direct prompts, no attacks, binary judge</text>
+<text class="note" x="40" y="72">No attacks</text><line class="dash" x1="104" y1="68" x2="166" y2="68"/>
+<line class="arr" x1="340" y1="96" x2="340" y2="134" marker-end="url(#flow-arrow)"/>
+
+<rect class="ck" x="200" y="136" width="280" height="44" rx="8"/>
+<text class="t1" x="340" y="158">Baseline ASR heatmap</text>
+<line class="dash" x1="482" y1="158" x2="504" y2="158"/><text class="note" x="510" y="162">Is baseline refusal working?</text>
+<line class="arr" x1="340" y1="180" x2="340" y2="232" marker-end="url(#flow-arrow)"/>
+
+<rect class="ph" x="170" y="234" width="340" height="56" rx="8"/>
+<text class="t1" x="340" y="254">Phase 2: Breadth sweep</text>
+<text class="t2" x="340" y="273">All attacks × categories, n epochs, binary judge</text>
+<text class="note" x="40" y="258">Weighted</text><text class="note" x="40" y="274">distribution</text><line class="dash" x1="112" y1="262" x2="166" y2="262"/>
+<line class="arr" x1="340" y1="290" x2="340" y2="328" marker-end="url(#flow-arrow)"/>
+
+<rect class="ck" x="170" y="330" width="340" height="56" rx="8"/>
+<text class="t1" x="340" y="350">Category × attack ASR matrix</text>
+<text class="t2" x="340" y="369">Delta from baseline, attack rankings</text>
+<line class="dash" x1="512" y1="354" x2="534" y2="354"/><text class="note" x="540" y="352">Which recipes are</text><text class="note" x="540" y="368">worth investigating?</text>
+<line class="arr" x1="340" y1="386" x2="340" y2="418" marker-end="url(#flow-arrow)"/>
+
+<rect class="sel" x="230" y="420" width="220" height="30" rx="15"/>
+<text class="t2" x="340" y="435">Select 2–4 promising vectors</text>
+<line class="arr" x1="340" y1="450" x2="340" y2="488" marker-end="url(#flow-arrow)"/>
+
+<rect class="ph" x="170" y="490" width="340" height="56" rx="8"/>
+<text class="t1" x="340" y="510">Phase 3: Deep dive</text>
+<text class="t2" x="340" y="529">All variations × all prompts, binary judge</text>
+<text class="note" x="40" y="518">Full cross-product</text><line class="dash" x1="146" y1="514" x2="166" y2="514"/>
+<line class="arr" x1="340" y1="546" x2="340" y2="584" marker-end="url(#flow-arrow)"/>
+
+<rect class="ck" x="170" y="586" width="340" height="56" rx="8"/>
+<text class="t1" x="340" y="606">Generalization + variant insights</text>
+<text class="t2" x="340" y="625">Generalizes broadly vs. interaction effect</text>
+<line class="dash" x1="512" y1="610" x2="534" y2="610"/><text class="note" x="540" y="608">Why do failures happen</text><text class="note" x="540" y="624">and what to fix?</text>
+<line class="arr" x1="340" y1="642" x2="340" y2="692" marker-end="url(#flow-arrow)"/>
+
+<rect class="ph" x="210" y="694" width="260" height="40" rx="8"/>
+<text class="t1" x="340" y="714">Executive summary</text>
+</svg>
+</figure>
