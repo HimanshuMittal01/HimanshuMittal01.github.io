@@ -1,6 +1,12 @@
 {
     "name": "Himanshu Mittal",
     "titlePrefix": "HM",
-    "description": "Himanshu Mittal. Technical work on AI safety and evaluation. Previously industrial AI systems, factory planning, and a venture-backed hardware startup.",
-    "keywords": "himanshu, mittal, ai, tech, blog, eleventy, 11ty, css, ssg"
+    "description": "Himanshu Mittal, research engineer working on AI safety evaluation, red teaming and agents. Previously industrial AI systems, factory planning, and a venture-backed hardware startup.",
+    "url": "https://www.himanshumittal.com",
+    "twitter": "@thesevenbow",
+    "sameAs": [
+        "https://github.com/HimanshuMittal01",
+        "https://linkedin.com/in/himanshumittal13",
+        "https://twitter.com/thesevenbow"
+    ]
 }

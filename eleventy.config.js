@@ -8,6 +8,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("src/assets/*.pdf");
 	eleventyConfig.addPassthroughCopy("src/assets/images/favicon.png");
 	eleventyConfig.addPassthroughCopy("src/assets/images/logo-*.png");
+	eleventyConfig.addPassthroughCopy("src/assets/images/og.png");
 
     // Watch content images for the image pipeline.
 	eleventyConfig.addWatchTarget("content/**/*.{svg,webp,png,jpeg}");

@@ -1,0 +1,27 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.name }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self" />
+  <link href="{{ site.url }}/" />
+  <id>{{ site.url }}/</id>
+  <author><name>{{ site.name }}</name></author>
+  {%- assign posts = collections.post | reverse %}
+  <updated>{{ posts.first.date | date: "%Y-%m-%dT%H:%M:%SZ" }}</updated>
+  {%- for post in posts %}{% unless post.data.archived or post.data.link %}
+  {%- assign url = site.url | append: post.url %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <link href="{{ url }}" />
+    <id>{{ url }}</id>
+    <published>{{ post.date | date: "%Y-%m-%dT%H:%M:%SZ" }}</published>
+    <updated>{{ post.date | date: "%Y-%m-%dT%H:%M:%SZ" }}</updated>
+    <summary>{{ post.data.summary | escape }}</summary>
+    <content type="html">{{ post.content | replace: 'href="/', 'href="https://www.himanshumittal.com/' | replace: 'src="/', 'src="https://www.himanshumittal.com/' | escape }}</content>
+  </entry>
+  {%- endunless %}{% endfor %}
+</feed>
