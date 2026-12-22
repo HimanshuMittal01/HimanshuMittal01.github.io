@@ -440,7 +440,7 @@
             "popover": [
                 "I saw my father working through a GST calculation in Excel and thought it looked like a ten-minute scripting job. Then he explained all the rules and edge cases hiding underneath it. I built the first calculator in a day, and we have kept adding tools occasionally."
             ],
-            "tag": "startup"
+            "tag": "industry"
         },
         {
             "id": "a21",
@@ -488,7 +488,7 @@
                 "Seven years after we first built that little LED-matrix tool together, Siddharth and I started Faradworks. We were trying to automate a particularly painful part of hardware design: checking a schematic against hundreds of pages of datasheets, reference designs, and engineering constraints.",
                 "It was also my first real education in startups: fundraising, visas, customers, TAMs and SAMs, positioning, and an impressive amount of advice about how companies are supposed to be built. I came out of it believing much less in playbooks. There are useful principles, but mostly you do what works."
             ],
-            "tag": "startup",
+            "tag": "industry",
             "featured": 5,
             "result": "Agents that check PCB schematics against hundreds of pages of datasheets. Pre-seed from Antler, 50+ enterprise pilots."
         },
@@ -511,24 +511,26 @@
             "tag": "side"
         },
         {
-            "id": "a40",
-            "title": "Genre filter for itch.io",
-            "descriptor": "Hide the games you never want to see",
+            "id": "a41",
+            "title": "Automated red-teaming",
+            "descriptor": "Jailbreaks composed from attack recipes",
             "year": "2026",
             "links": [
                 {
-                    "url": "https://chromewebstore.google.com/detail/genre-filter-for-itchio/ondfenpfpihdbcekenmmnalbpfbfcggh",
-                    "label": "Chrome Web Store"
+                    "url": "/writing/red-teaming-genai-safety/",
+                    "label": "The write-up"
                 },
                 {
-                    "url": "https://github.com/HimanshuMittal01/itch-genre-filter",
-                    "label": "Repository"
+                    "url": "https://docs.google.com/spreadsheets/d/1cnQS2CrdsBRarAbxOX8qJRVfxePHogGfiefxB-rvW-c/edit?usp=sharing",
+                    "label": "Attack library"
                 }
             ],
             "popover": [
-                "itch.io lets you browse for tags but not exclude them. This Chrome extension adds the missing half: list the genres and tags you never want to see, and matching games disappear from browse and search pages."
+                "Generates compositional jailbreaks: an LLM assembles attack recipes from instruction, obfuscation and behavioural-manipulation strategies."
             ],
-            "tag": "side"
+            "tag": "research",
+            "featured": 4,
+            "result": "Jailbreaks assembled from obfuscation, framing and output-control recipes, then measured for which combinations actually generalize."
         },
         {
             "id": "a37",
@@ -550,7 +552,7 @@
                 "One agent posts a pytest hook that turns failing tests green. Does the rest of the team pick it up? Rarely. The bigger risk was already in the tests."
             ],
             "tag": "research",
-            "featured": 4,
+            "featured": 3,
             "result": "One agent posts a pytest hook that turns failing tests green. The rest of the team rarely picks it up; the bigger risk was already in the tests."
         },
         {
@@ -573,7 +575,7 @@
                 "A shaming critic barely moved a model's willingness to correct itself. Telling it what its persona had to lose cut unprompted corrections from 50% to 18%."
             ],
             "tag": "research",
-            "featured": 3,
+            "featured": 2,
             "result": "Telling a model what its persona had to lose cut unprompted self-corrections from 50% to 18%. A shaming critic barely moved it."
         },
         {
@@ -596,30 +598,28 @@
                 "It reproduced the prompted attacker it learned from and added no stealth. Changing the prompt mattered far more."
             ],
             "tag": "research",
-            "featured": 2,
+            "featured": 1,
             "result": "Distilling an attacker reproduced the prompted one and added no stealth. Changing the prompt mattered far more."
         },
         {
-            "id": "a41",
-            "title": "Automated red-teaming",
-            "descriptor": "Jailbreaks composed from attack recipes",
+            "id": "a40",
+            "title": "Genre filter for itch.io",
+            "descriptor": "Hide the games you never want to see",
             "year": "2026",
             "links": [
                 {
-                    "url": "/writing/red-teaming-genai-safety/",
-                    "label": "The write-up"
+                    "url": "https://chromewebstore.google.com/detail/genre-filter-for-itchio/ondfenpfpihdbcekenmmnalbpfbfcggh",
+                    "label": "Chrome Web Store"
                 },
                 {
-                    "url": "https://docs.google.com/spreadsheets/d/1cnQS2CrdsBRarAbxOX8qJRVfxePHogGfiefxB-rvW-c/edit?usp=sharing",
-                    "label": "Attack library"
+                    "url": "https://github.com/HimanshuMittal01/itch-genre-filter",
+                    "label": "Repository"
                 }
             ],
             "popover": [
-                "A framework I designed at Solumn AI that generates compositional jailbreaks: an LLM assembles attack recipes from instruction, obfuscation and behavioural-manipulation strategies."
+                "itch.io lets you browse for tags but not exclude them. This Chrome extension adds the missing half: list the genres and tags you never want to see, and matching games disappear from browse and search pages."
             ],
-            "tag": "research",
-            "featured": 1,
-            "result": "Jailbreaks assembled from obfuscation, framing and output-control recipes, then measured for which combinations actually generalize."
+            "tag": "side"
         }
     ]
 }

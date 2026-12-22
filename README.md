@@ -17,7 +17,7 @@ yarn start     # http://localhost:8080, reloads on save
 | --- | --- |
 | `src/index.html` | Homepage: hero and experience |
 | `src/_data/experience.json` | Experience entries |
-| `src/_data/breadth.json` | Every entry on `/projects/`. `tag` is research, industry, startup or side; `featured` (a number for order) plus `result` puts an entry in the Selected cards |
+| `src/_data/breadth.json` | Every entry on `/projects/`. `tag` is research, industry or side; `featured` (a number for order) plus `result` puts an entry in the Selected cards |
 | `src/posts/published/` | Posts, one folder each, served at `/writing/<folder>/` |
 | `src/posts/draft/` | Drafts: never built |
 | `src/_data/site.json` | Site URL, description and social profiles used in meta tags |

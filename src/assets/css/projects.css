@@ -28,7 +28,6 @@
 
 .tag--research, .dot--research { --tag: var(--tag-research); }
 .tag--industry, .dot--industry { --tag: var(--tag-industry); }
-.tag--startup, .dot--startup { --tag: var(--tag-startup); }
 .tag--side, .dot--side { --tag: var(--tag-side); }
 
 .dot {
