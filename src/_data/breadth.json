@@ -148,7 +148,7 @@
                 "An NVIDIA bootcamp gave us 45 days to build a native TensorRT plugin. My teammate and I spent half of them solving the wrong problem, until a session with NVIDIA engineers cleared things up. I must have read the developer guide fifteen times. We wrote a Swish plugin in C++ and measured roughly 3× faster inference on LeNet-5.",
                 "We came first. There were two teams."
             ],
-            "tag": "research"
+            "tag": "side"
         },
         {
             "id": "a08",
@@ -253,6 +253,27 @@
             "tag": "research"
         },
         {
+            "id": "a42",
+            "title": "Qualiphal",
+            "descriptor": "Finding rot on fruit before it ships",
+            "year": "2020 → 2021",
+            "links": [
+                {
+                    "url": "https://drive.google.com/file/d/1eL7kKTpromPBYl1DvLf8gZGXHS2KmehH/view",
+                    "label": "The paper"
+                },
+                {
+                    "url": "https://github.com/qualiphal",
+                    "label": "Code"
+                }
+            ],
+            "popover": [
+                "A team project with Abhimanyu Banerjee and Anudit Nagar: spot mould, gangrene and blemishes on fruit from a photo, so stock that is going bad leaves the supply chain first.",
+                "We segmented lemon defects with U-Net and FPN on an EfficientNet-b3 backbone. FPN caught the tiny regions U-Net missed, 0.784 validation IoU against 0.765, and several detectors trained on different fruit datasets voted on the final call."
+            ],
+            "tag": "research"
+        },
+        {
             "id": "a30",
             "title": "Industrial PPE detection",
             "descriptor": "Detecting missing safety gear (helmets, vests, gloves, glasses) in camera feeds",
@@ -278,6 +299,44 @@
                 "I spent about fifteen to twenty days building a web-based video annotation tool at Datakalp. The team used it to mark the nine steps of handwashing in footage."
             ],
             "tag": "industry"
+        },
+        {
+            "id": "a17",
+            "title": "WonderMirror",
+            "descriptor": "3D virtual try-on",
+            "year": "2021 → 2022",
+            "popover": [
+                "I never liked trying on clothes. My teammate and I worked on a way to try them on a 3D version of yourself instead, using body reconstruction and virtual garment fitting.",
+                "It was our final-year project, but I thought there was a company in it. I skipped campus placements because I wanted to build my own thing.",
+                "We eventually stopped. The garment-fitting methods we needed were still at the research stage, and most of the useful 3D datasets we found were proprietary."
+            ],
+            "tag": "industry",
+            "links": [
+                {
+                    "url": "https://github.com/HimanshuMittal01/demo-wonder-mirror",
+                    "label": "Demo code"
+                },
+                {
+                    "url": "https://medium.com/@bawagupta69/wonder-mirror-4d4ac985376b",
+                    "label": "Varun's write-up"
+                }
+            ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/wondermirror-before.jpg",
+                    "alt": "A flat vest placed over a 3D body reconstructed from a single photo, front and side views",
+                    "caption": "Before: the garment dropped on a body rebuilt from one photo",
+                    "width": 512,
+                    "height": 512
+                },
+                {
+                    "src": "/assets/images/projects/wondermirror-after.jpg",
+                    "alt": "The same vest after the cloth simulation, fitted to the body's shape",
+                    "caption": "After: fitted by the cloth simulation",
+                    "width": 512,
+                    "height": 512
+                }
+            ]
         },
         {
             "id": "a27",
@@ -363,18 +422,6 @@
                 "I trained a speech classifier on RAVDESS to recognise eight emotions, then connected it to an animated face. It updates every half-second as you speak."
             ],
             "tag": "side"
-        },
-        {
-            "id": "a17",
-            "title": "WonderMirror",
-            "descriptor": "3D virtual try-on",
-            "year": "2022",
-            "popover": [
-                "I never liked trying on clothes. My teammate and I worked on a way to try them on a 3D version of yourself instead, using body reconstruction and virtual garment fitting.",
-                "It was our final-year project, but I thought there was a company in it. I skipped campus placements because I wanted to build my own thing.",
-                "We eventually stopped. The garment-fitting methods we needed were still at the research stage, and most of the useful 3D datasets we found were proprietary."
-            ],
-            "tag": "industry"
         },
         {
             "id": "a18",
@@ -467,7 +514,7 @@
                 "After Ripik, I moved to Turing and spent about a year creating and reviewing SFT/RLHF data for large language models. A lot of it was around implicit code execution: coding tasks for data and ML analytics, document generation, model-trajectory comparisons, and classifying behavioural logs against detailed rubrics.",
                 "It was probably the most repetitive work I have done, but also the first time I spent months looking at model behaviour one example at a time. That eventually pulled me towards evaluation, agents, and AI safety."
             ],
-            "tag": "research"
+            "tag": "industry"
         },
         {
             "id": "a36",

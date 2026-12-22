@@ -170,3 +170,27 @@ details[open] .row-title::after { content: " −"; }
 @media (max-width: 500px) {
     .row-body { padding-left: 0; }
 }
+
+/* real project images, only inside an opened row */
+.row-figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 13rem));
+    gap: 0.75rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.row-figures figure { margin: 0; }
+
+.row-figures img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0.375rem;
+}
+
+.row-figures figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+}
