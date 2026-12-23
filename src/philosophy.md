@@ -2,6 +2,7 @@
 layout: post.html
 permalink: /philosophy/
 title: Philosophy
+date: 2026-12-13
 signoff: false
 ---
 
