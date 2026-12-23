@@ -33,6 +33,18 @@
     "glob": ">=10.5.0",
     "js-yaml": "^4.3.2",
     "prismjs": ">=1.30.0",
-    "brace-expansion": ">=2.0.2"
+    "brace-expansion": "^5.0.12",
+    "domutils": "^4.1.0",
+    "semver": "^7.8.6",
+    "sharp": "^0.35.5"
+  },
+  "resolutions": {
+    "glob": ">=10.5.0",
+    "js-yaml": "^4.3.2",
+    "prismjs": ">=1.30.0",
+    "brace-expansion": "^5.0.12",
+    "domutils": "^4.1.0",
+    "semver": "^7.8.6",
+    "sharp": "^0.35.5"
   }
 }
