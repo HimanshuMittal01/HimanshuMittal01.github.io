@@ -109,7 +109,7 @@
                 }
             ],
             "popover": [
-                "I saw an AI playing Atari games, got curious, and read Richard Sutton's book on reinforcement learning. Then I made a tiny 4×4 map with some fire on it, and trained an agent to reach the goal. It found the shortest path, but didn't care much about walking through fire. I had forgotten this project even existed, but looking at the code now, I never really punished it for that."
+                "After seeing an AI play Atari games, I started reading Richard Sutton's book on reinforcement learning. This was me trying it out: a 4×4 map with some fire on it, and an agent that has to reach the goal. It did find the shortest path, but it just walked through the fire. I had forgotten I even made this, so I went and checked the code, and yeah, I never gave it any penalty for fire."
             ],
             "tag": "side"
         },
@@ -213,6 +213,22 @@
             "popover": [
                 "Bharat Electronics had given our university a contract to detect and track people and vehicles in restricted areas 24/7, and recognize their activity. I worked on it under Dr. Vipul Kumar Mishra. There's an NDA, so I can't say much about how we did it.",
                 "But one thing I still remember: our model could easily find a person hiding behind cover, but not a person standing right in front. We had to change the training dataset a few times before it could do both, and finished just in time for the deadline."
+            ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/bel-hiding.jpg",
+                    "alt": "A soldier half hidden behind bamboo, with a detection box drawn around them",
+                    "caption": "Hiding behind cover",
+                    "width": 800,
+                    "height": 800
+                },
+                {
+                    "src": "/assets/images/projects/bel-standing.jpg",
+                    "alt": "A soldier standing in an open field, with a detection box drawn around them",
+                    "caption": "Standing right in front. Both are public photos from Unsplash",
+                    "width": 800,
+                    "height": 800
+                }
             ],
             "tag": "industry"
         },

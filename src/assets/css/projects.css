@@ -1,4 +1,4 @@
-/* /projects/: selected cards, then the whole chronology as rows that open. */
+/* /projects/: recent cards, then the whole chronology as rows that open. */
 
 .home .projects-heading {
     font-family: var(--font-serif);
@@ -71,7 +71,7 @@
 .home .pill-button--primary:hover,
 .home .pill-button--primary:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 
-/* ---------- selected ---------- */
+/* ---------- recent ---------- */
 
 .featured-grid {
     list-style: none;
@@ -125,22 +125,35 @@
 
 .filter-row .pill-button--primary .dot { box-shadow: 0 0 0 1.5px var(--paper); }
 
-.project-rows {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+/* one line per project, grouped by the year it started; the dot is its label */
+.year-group {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    padding: 0.55rem 0;
     border-top: 1px solid var(--line);
 }
 
-.project-rows li { border-bottom: 1px solid var(--line-soft); }
+.year-group[hidden] { display: none; }
+.year-group ol { list-style: none; margin: 0; padding: 0; }
+
+.home .row-year {
+    margin: 0;
+    padding-top: 0.42rem;
+    font-family: var(--font-family);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+}
 
 .project-rows summary {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1.25fr) 7.5rem;
-    gap: 1.5rem;
+    grid-template-columns: 0.5rem 21.5rem minmax(0, 1fr);
+    column-gap: 0.8rem;
     align-items: baseline;
-    padding: 0.95rem 0.75rem;
-    margin: 0 -0.75rem;
+    padding: 0.32rem 0.6rem;
+    margin-left: -0.6rem;
     cursor: pointer;
     list-style: none;
     transition: background-color 0.2s ease;
@@ -148,26 +161,30 @@
 
 .project-rows summary::-webkit-details-marker { display: none; }
 .project-rows summary:hover { background: var(--paper-2); }
-.project-rows summary .tag { justify-self: end; }
-
-.row-year { font-size: 0.8125rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.project-rows summary .dot { position: relative; top: -0.05rem; margin: 0; }
 
 .row-title { font-weight: 500; transition: color 0.2s ease; }
 .row-title::after { content: " +"; color: var(--ink-faint); font-weight: 400; }
 details[open] .row-title::after { content: " −"; }
 .project-rows summary:hover .row-title { color: var(--accent); }
 
-.row-desc { font-size: 0.875rem; color: var(--ink-soft); }
-
-.row-body { padding: 0.25rem 0 1.5rem 9rem; max-width: 47rem; }
-
-@media (max-width: 800px) {
-    .project-rows summary { grid-template-columns: 5rem minmax(0, 1fr); gap: 0.3rem 1rem; }
-    .row-desc, .project-rows summary .tag { grid-column: 2; justify-self: start; }
-    .row-body { padding-left: 6rem; }
+.row-span {
+    margin-left: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--ink-faint);
+    white-space: nowrap;
 }
 
-@media (max-width: 500px) {
+.row-desc { font-size: 0.875rem; color: color-mix(in srgb, var(--ink-soft) 55%, var(--ink-faint)); }
+
+.row-body { padding: 0.5rem 0 1.2rem 1.3rem; max-width: 42rem; }
+
+@media (max-width: 800px) {
+    .year-group { grid-template-columns: 1fr; }
+    .home .row-year { padding: 0.2rem 0 0.3rem; }
+    .project-rows summary { grid-template-columns: 0.5rem minmax(0, 1fr); padding: 0.35rem 0; margin: 0; }
+    .row-desc { grid-column: 2; }
     .row-body { padding-left: 0; }
 }
 
