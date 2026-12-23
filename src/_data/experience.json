@@ -3,12 +3,17 @@
         "org": "Solumn AI",
         "dates": "2026 – now",
         "logo": "/assets/images/logos/solumn.png",
-        "text": "I'm a research engineer at <a href=\"https://solumn.ai/\" target=\"_blank\" rel=\"noopener\">Solumn AI</a>, building safety evaluations for frontier models. So far: 3,000+ sandboxed cyber environments where agents find and patch real vulnerabilities, tuned so the best models solve only 40% even with eight attempts; ToolDojo, a benchmark of 100+ fake enterprise tools with prompt injections hidden inside; and infrastructure that runs frontier safety benchmarks such as HarmBench and AgentHarm concurrently under provider rate limits. On the side I run small safety research projects, including two <a href=\"https://apartresearch.com/\" target=\"_blank\" rel=\"noopener\">Apart Research</a> sprints on <a href=\"/projects/#cheating-spread-in-agent-teams\">cheating in agent teams</a> and <a href=\"/projects/#defended-minds\">persona-driven self-correction</a>, and a study of <a href=\"/projects/#trained-attackers-for-ai-control\">trained attackers for AI control</a>."
+        "text": [
+            "At <a class=\"experience-org\" href=\"https://solumn.ai/\" target=\"_blank\" rel=\"noopener\">Solumn AI</a>, I've worked on 3,000 sandboxed environments where agents have to find and patch real vulnerabilities, and on ToolDojo, a set of fake enterprise tools with prompt injections hidden inside.",
+            "On the side, I do small research projects on <a href=\"/projects/#cheating-spread-in-agent-teams\">cheating in agent teams</a>, <a href=\"/projects/#defended-minds\">self-correction</a> and <a href=\"/projects/#trained-attackers-for-ai-control\">trained attackers</a>."
+        ]
     },
     {
         "org": "Faradworks",
         "dates": "2025 – 2026",
-        "text": "Seven years after we built a little <a href=\"/projects/#8-8-led-matrix-hex-generator\">LED-matrix tool</a> in college, Siddharth and I started Faradworks. Our agents, sold as <a href=\"https://www.pinscope.ai/\" target=\"_blank\" rel=\"noopener\">Pinscope</a>, checked PCB schematics against hundreds of pages of datasheets and cut manual verification by 90%. <a href=\"https://www.antler.co/\" target=\"_blank\" rel=\"noopener\">Antler</a> backed us at pre-seed, and we ran 50+ pilots, including one with a global semiconductor company.",
+        "text": [
+            "Seven years after we built a little <a href=\"/projects/#8-8-led-matrix-hex-generator\">LED-matrix tool</a> in college, Siddharth and I started <strong class=\"experience-org\">Faradworks</strong>. Our agents, sold as <a href=\"https://www.pinscope.ai/\" target=\"_blank\" rel=\"noopener\">Pinscope</a>, checked PCB schematics against hundreds of pages of datasheets and cut manual verification by 90%. <a href=\"https://www.antler.co/\" target=\"_blank\" rel=\"noopener\">Antler</a> backed us at pre-seed, and we ran 50+ pilots, including one with a global semiconductor company."
+        ],
         "link": {
             "url": "/writing/faradworks/",
             "label": "What happened"
@@ -19,13 +24,17 @@
         "org": "Turing",
         "dates": "2024 – 2025",
         "logo": "/assets/images/logos/turing.png",
-        "text": "I spent about a year at <a href=\"https://www.turing.com/\" target=\"_blank\" rel=\"noopener\">Turing</a> creating and reviewing <a href=\"/projects/#sft-rlhf-data-for-a-frontier-lab\">SFT and RLHF data</a> for a frontier lab's pre-release models. That is what pulled me towards evaluation, agents and AI safety."
+        "text": [
+            "I spent about a year at <a class=\"experience-org\" href=\"https://www.turing.com/\" target=\"_blank\" rel=\"noopener\">Turing</a> creating and reviewing <a href=\"/projects/#sft-rlhf-data-for-a-frontier-lab\">SFT and RLHF data</a> for a frontier lab's pre-release models. That is what pulled me towards evaluation, agents and AI safety."
+        ]
     },
     {
         "org": "Ripik AI",
         "dates": "2022 – 2024",
-        "logo": "/assets/images/logos/ripik.png",
-        "text": "I joined <a href=\"https://www.ripik.ai/\" target=\"_blank\" rel=\"noopener\">Ripik AI</a> as its founding data scientist and spent most of my time with planners and plant teams at Fortune 500 manufacturers. I built <a href=\"/projects/#optimus\">Optimus</a>, a scheduler that encodes how pharma plants actually run, and the <a href=\"/projects/#burdenmix\">blending</a> and <a href=\"/projects/#burdenmix\">planning</a> systems for steel and ferro-alloy plants. Across 15+ sites they added about 7% to production efficiency.",
+        "logo": "/assets/images/logos/ripik.svg",
+        "text": [
+            "I joined <a class=\"experience-org\" href=\"https://www.ripik.ai/\" target=\"_blank\" rel=\"noopener\">Ripik AI</a> as its founding data scientist and spent most of my time with planners and plant teams at Fortune 500 manufacturers. I built <a href=\"/projects/#optimus\">Optimus</a>, a scheduler that encodes how pharma plants actually run, and <a href=\"/projects/#burdenmix\">BurdenMix</a>, which works out how to mix ore at steel and ferro-alloy plants. Across 15+ sites they added about 7% to production efficiency."
+        ],
         "link": {
             "url": "/writing/optimus-deep-dive/",
             "label": "Optimus, in depth"
@@ -35,6 +44,9 @@
         "org": "Bennett University",
         "dates": "2018 – 2022",
         "logo": "/assets/images/logos/bennett.png",
-        "text": "I studied computer science at <a href=\"https://www.bennett.edu.in/\" target=\"_blank\" rel=\"noopener\">Bennett University</a> and worked on real ML problems the whole way through: a <a href=\"/projects/#job-card-analyser\">job-card analyser</a> at <a href=\"https://www.vecv.in/\" target=\"_blank\" rel=\"noopener\">Volvo-Eicher</a> that took workshop analysis from days to ten minutes, <a href=\"/projects/#industrial-ppe-detection\">PPE detection</a> at <a href=\"https://www.datakalp.com/\" target=\"_blank\" rel=\"noopener\">Datakalp</a>, <a href=\"/projects/#bel-detection-and-tracking\">surveillance tracking</a> for <a href=\"https://bel-india.in/\" target=\"_blank\" rel=\"noopener\">Bharat Electronics</a>, <a href=\"/projects/#ad-ctr-optimization\">ad targeting</a> for <a href=\"https://www.timesinternet.in/\" target=\"_blank\" rel=\"noopener\">Times Internet</a>, and <a href=\"/projects/#deepconnect\">mentoring interns</a> at <a href=\"https://leadingindia.ai/\" target=\"_blank\" rel=\"noopener\">LeadingIndia AI</a>. Along the way I published <a href=\"https://link.springer.com/article/10.1007/s00484-022-02364-5\" target=\"_blank\" rel=\"noopener\">a paper on predicting crop radiation</a>."
+        "text": [
+            "I studied computer science at <a class=\"experience-org\" href=\"https://www.bennett.edu.in/\" target=\"_blank\" rel=\"noopener\">Bennett University</a>. This is where I met Siddharth. I also started <a href=\"/projects/#deepconnect\">DeepConnect</a>, a community for learning ML together, and published <a href=\"https://link.springer.com/article/10.1007/s00484-022-02364-5\" target=\"_blank\" rel=\"noopener\">a paper on predicting crop radiation</a>.",
+            "Along the way I worked at <a href=\"https://www.datakalp.com/\" target=\"_blank\" rel=\"noopener\">Datakalp</a> on <a href=\"/projects/#industrial-ppe-detection\">PPE detection</a>, and at <a href=\"https://www.vecv.in/\" target=\"_blank\" rel=\"noopener\">Volvo-Eicher</a> on a <a href=\"/projects/#job-card-analyser\">job-card analyser</a> that took workshop checks from days to ten minutes. Through the university, I also worked on <a href=\"/projects/#bel-detection-and-tracking\">surveillance tracking</a> for Bharat Electronics and <a href=\"/projects/#ad-ctr-optimization\">ad targeting</a> for Times Internet."
+        ]
     }
 ]

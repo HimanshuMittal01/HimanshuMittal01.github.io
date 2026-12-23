@@ -41,20 +41,15 @@ css:
 
     <section class="home-section" aria-labelledby="experience-title">
         <div class="home-inner">
-            <h2 class="section-title" id="experience-title">Experience</h2>
+            <h2 class="visually-hidden" id="experience-title">Experience</h2>
 
-            <ol class="experience-list">
+            <ol class="timeline">
                 {% for e in experience %}
-                <li class="experience-item">
-                    <div class="experience-head">
-                        {% if e.logo contains ".svg" %}<img class="experience-logo" src="{{ e.logo }}" alt="" width="40" height="40" eleventy:ignore>{% elsif e.logo %}<img class="experience-logo" src="{{ e.logo }}" alt="" width="40" height="40" loading="eager" eleventy:widths="40,80" sizes="40px">{% else %}<span class="experience-logo experience-logo--glyph" aria-hidden="true">{{ e.glyph }}</span>{% endif %}
-                        <div>
-                            <h3 class="experience-org">{{ e.org }}</h3>
-                            <p class="experience-dates">{{ e.dates }}</p>
-                        </div>
-                    </div>
-                    <div class="experience-body">
-                        <p>{{ e.text }}</p>
+                <li class="timeline-item">
+                    <p class="timeline-years">{{ e.dates }}</p>
+                    <div class="timeline-mark">{% if e.logo contains ".svg" %}<img class="timeline-logo" src="{{ e.logo }}" alt="" width="48" height="48" eleventy:ignore>{% else %}<img class="timeline-logo" src="{{ e.logo }}" alt="" width="48" height="48" loading="eager" eleventy:widths="48,96" sizes="48px">{% endif %}</div>
+                    <div class="timeline-body">
+                        {% for p in e.text %}<p>{{ p }}</p>{% endfor %}
                         {% if e.link %}<a class="archive-link" href="{{ e.link.url }}">{{ e.link.label }} &#8594;</a>{% endif %}
                     </div>
                 </li>
