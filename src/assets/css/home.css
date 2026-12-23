@@ -88,15 +88,15 @@ body:has(.home) .main-content {
 /* ---------- 1. Hero ---------- */
 
 .hero .home-inner {
-    padding-top: clamp(3rem, 9vh, 6rem);
-    padding-bottom: clamp(4rem, 11vh, 8rem);
+    padding-top: clamp(2.5rem, 6vh, 5rem);
+    padding-bottom: clamp(3rem, 8vh, 6rem);
 }
 
 /* text left, portrait right. the portrait is the tallest thing here: two elements of
    equal weight side by side read as unresolved, so one has to lead. */
 .hero-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(14rem, 30%, 19rem);
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 31%, 22rem);
     gap: clamp(2.5rem, 8vw, 6rem);
     align-items: center;
 }
@@ -110,6 +110,12 @@ body:has(.home) .main-content {
     display: block;
 }
 
+/* the intro has the first screen to itself; the timeline starts on the scroll.
+   3.5rem is the site header. */
+@media (min-width: 801px) {
+    .hero .home-inner { min-height: calc(100svh - 3.5rem); }
+}
+
 @media (max-width: 800px) {
     .hero-split { grid-template-columns: minmax(0, 1fr); }
     .hero-portrait { max-width: 17rem; }
@@ -117,9 +123,11 @@ body:has(.home) .main-content {
 
 .hero-text .rule { margin-bottom: 1.75rem; }
 
+.hero-text { --name-size: clamp(2.75rem, 7vw, 5rem); }
+
 /* the name is the headline now, so it carries the weight the tagline used to */
 .hero-title {
-    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-size: var(--name-size);
     letter-spacing: -0.035em;
     line-height: 0.95;
     margin: 0.85rem 0 0;
@@ -129,14 +137,18 @@ body:has(.home) .main-content {
 }
 
 .hero-lede {
-    max-width: 27rem;
-    margin: 2rem 0 0;
-    font-size: clamp(1rem, 1.2vw, 1.0625rem);
+    max-width: max(27rem, 6.95 * var(--name-size)); /* as wide as the name above it */
+    margin: 1.75rem 0 0;
+    font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--ink-soft);
 }
 
 .hero-lede + .hero-lede { margin-top: 1rem; }
+
+@media (max-width: 800px) {
+    .hero-lede { font-size: 1rem; }
+}
 
 /* the only links in running text on the page: underlined so they read as links, ink
    until hovered like every other link */
