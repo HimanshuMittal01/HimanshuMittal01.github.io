@@ -2,9 +2,11 @@
 
 /* ---------- labels ---------- */
 
-.dot--research { --tag: var(--tag-research); }
-.dot--industry { --tag: var(--tag-industry); }
-.dot--side { --tag: var(--tag-side); }
+.dot--safety { --tag: var(--tag-safety); }
+.dot--vision { --tag: var(--tag-vision); }
+.dot--data { --tag: var(--tag-data); }
+.dot--ml { --tag: var(--tag-ml); }
+.dot--apps { --tag: var(--tag-apps); }
 
 .dot {
     display: inline-block;

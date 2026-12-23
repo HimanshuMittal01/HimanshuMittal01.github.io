@@ -10,7 +10,7 @@
                 "When I was twelve, a friend showed me my name scrolling across a browser using the &lt;marquee&gt; tag. I couldn't believe you could just make a browser show whatever you wanted.",
                 "After that, I spent whatever time was left from school and exam prep making things on the computer: websites, painting tools, and games. I always imagined someone using them, but nobody did :')"
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a01",
@@ -37,7 +37,7 @@
                     "height": 680
                 }
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a02",
@@ -65,7 +65,7 @@
                     "height": 640
                 }
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a03",
@@ -83,7 +83,7 @@
                 "So I pulled beats out of a song using FFT and turned them into timestamps. Then I made two small games on top of it: in one, enemies show up on the beat, and in the other, you switch lanes to collect coins. I packaged the whole thing as a Windows executable. The song I tested with was \"Main Agar Kahoon\" hahaha.",
                 "This was pretty much the last game I made though. I got into ML after that, and liked it too much to come back."
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a04",
@@ -115,7 +115,7 @@
             "popover": [
                 "I saw a Coding Train video on pattern generation, and it got me reading about L-systems, which were originally made to describe how plants grow. You start with a square, replace every line with a more crooked version of itself, and keep repeating until it looks like an island. No use for it, purely fun. I just found them beautiful."
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a05",
@@ -131,7 +131,7 @@
             "popover": [
                 "After seeing an AI play Atari games, I started reading Richard Sutton's book on reinforcement learning. This was me trying it out: a 4×4 map with some fire on it, and an agent that has to reach the goal. It did find the shortest path, but it just walked through the fire. I had forgotten I even made this, so I went and checked the code, and yeah, I never gave it any penalty for fire."
             ],
-            "tag": "side"
+            "tag": "ml"
         },
         {
             "id": "a28",
@@ -148,7 +148,7 @@
                 "The SRM hackathon was the first hackathon I ever flew for, and my first time in Chennai.",
                 "We wanted to try something new and mind-blowing, so we made a site that asks you 5 questions about your personality and 5 questions about what you want in a gadget, and voila, it recommends the best one for your personality type. We didn't know any theory about recommender systems, so we just made up our own way of turning the answers into numbers and matching them with products. Fortunately, we finished in the top ten."
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a06",
@@ -165,7 +165,7 @@
                 "We made a mental-health app over a weekend at HackCBS, with activities, an analysis screen and a chatbot. We picked mental health because we were seeing it around us at that time, and we could feel it too. I was also learning Flutter, because mobile dev was hot back then.",
                 "We spent the whole night sitting in corridors, and that turned out to be my last overnight hackathon."
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a07",
@@ -183,7 +183,7 @@
                 "In the end, we wrote a C++ plugin for the Swish activation function, which TensorRT didn't support back then. It made LeNet-5 3% faster.",
                 "We came first. There were two teams."
             ],
-            "tag": "side"
+            "tag": "ml"
         },
         {
             "id": "a08",
@@ -206,7 +206,7 @@
                 "It started as an ML Club WhatsApp group, where we used to share blogs, GitHub repos, hackathons etc. Then we got ambitious and turned it into a bigger community, DeepConnect. We used to make a new ML challenge every week, starting from NumPy and going up to random forest from scratch, and took live sessions along with it.",
                 "People used to tell me I had a knack for explaining things step by step. Before DeepConnect, I had mentored 4 winter interns at LeadingIndia.AI on a food recognition project (<a href='https://drive.google.com/file/d/1mGJD6HXhOX3usdhMEzNtnJZ2UrviCMjL/view?usp=sharing' target='_blank' rel='noopener'>poster</a>). I was also a TA for the ML class in 2020 (<a href='https://drive.google.com/file/d/1r53SHShCU-A8QmKVZz7laRFjSKPJBAa8/view?usp=sharing' target='_blank' rel='noopener'>certificate</a>), and later I tutored Python as a freelancer for a few months."
             ],
-            "tag": "side"
+            "tag": "ml"
         },
         {
             "id": "a09",
@@ -223,7 +223,7 @@
                 "The first one was FaceRek, a Flask app we made for Siraj Raval's \"Make Money with Machine Learning\" course (yes, that one lol). I got randomly teamed up with Sanjeev, who was senior to me and from a semi-tech background. I barely knew Flask and had never really used a database, but we still managed to submit it, with login, face recognition and even Stripe payments.",
                 "Two years later, as a freelancer, I got to fix a client's face recognition API in Django. Image orientation was messed up, so results were inconsistent, and every request was filling up the server. I fixed it, and then offered to make a new one from scratch in FastAPI. They ended up using it in their HRM product."
             ],
-            "tag": "side"
+            "tag": "vision"
         },
         {
             "id": "a10",
@@ -250,7 +250,7 @@
                     "height": 800
                 }
             ],
-            "tag": "industry"
+            "tag": "vision"
         },
         {
             "id": "a11",
@@ -267,7 +267,7 @@
                 "During lockdown, Bennett was paying for our Coursera courses, and I was doing a lot of ML ones but not getting much out of them. Now I know there's a word for it, \"tutorial hell\". Most of them were repeating the same things, so I wanted something that tells me which course is actually worth doing next for me.",
                 "So three of us made Skill Sight. You could follow a track, see what your friends were learning and chat with them. We put it on skillsight.in (somebody else owns the domain now), and around 30 people from our university signed up. We couldn't really figure out how to source the courses and keep them updated. And honestly, we weren't that motivated to figure it out, because we had no idea why a student would pay for it."
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a13",
@@ -278,7 +278,7 @@
                 "Times Internet gave us data from their old ad campaigns, and we had to match ads with the right audience so that more people click on them. We used counterfactual bandits for it, under Dr. Gaurav Singal.",
                 "There were 6.8 million rows, but only around 7,000 of them had a usable CTR, which is too little to train a deep learning model. So the main part of the work was generating the training data. We combined the audiences within each campaign and got to around 343,000 examples. The model did well on data similar to what it was trained on, but a completely new month was still hard for it."
             ],
-            "tag": "industry"
+            "tag": "ml"
         },
         {
             "id": "a29",
@@ -299,7 +299,7 @@
                 "Net radiation is basically how much energy a field keeps from the sun. The instruments that measure it are costly and not easy to handle, so we tried to predict it from just two things: solar radiation and canopy temperature (how hot the plants are).",
                 "I worked on the ML part under Dr. Gaurav Singal, and we tried everything from regression splines to a small neural network, on five different crops. It got published in the International Journal of Biometeorology, my first peer-reviewed paper."
             ],
-            "tag": "research"
+            "tag": "ml"
         },
         {
             "id": "a42",
@@ -320,7 +320,7 @@
                 "The name is a pun, Quali + फल (phal, which means fruit in Hindi). You take a photo of a fruit and it tells you if it's rotting, so that it can be thrown out before it's too late.",
                 "I made it with Abhimanyu Banerjee and Anudit Nagar for our ML course. My part was the model that marks the bad spots on a lemon, like mould and gangrene. We tried U-Net and FPN, and FPN was better at catching the tiny spots."
             ],
-            "tag": "side"
+            "tag": "vision"
         },
         {
             "id": "a12",
@@ -330,7 +330,7 @@
             "popover": [
                 "This was for a hospital project at Datakalp, where we had to mark the nine steps of handwashing in videos. The existing video annotation tools were not optimized for our use case, so I was told to build one, and I built it in 15-20 days using native JS."
             ],
-            "tag": "industry"
+            "tag": "vision"
         },
         {
             "id": "a30",
@@ -348,7 +348,7 @@
                 "On 31st December 2020, I got a call from Dr. Kalpit Desai, the founder of Datakalp. I hadn't applied anywhere, apparently my resume had reached them through the NVIDIA bootcamp (the TensorRT one). I got the offer on the same call and joined the next day.",
                 "We worked on a system that watches live camera feeds and raises an alert if someone is not wearing their safety gear. Different sites had different rules, so it had to work with any combination of helmets, vests, gloves and glasses. Helmet data was easy to find, but the rest we had to collect ourselves, which taught me that good data matters more than trying different models. The internship was for 3 months, but it got extended to 6."
             ],
-            "tag": "industry"
+            "tag": "vision"
         },
         {
             "id": "a17",
@@ -359,7 +359,7 @@
                 "I never liked trying on clothes in malls. They had waiting queues and unnecessary pressure. My teammate Varun and I worked on a way to try them on a 3D version of yourself instead, made from just one photo.",
                 "It was our final-year project, but I thought it was a billion-dollar idea, so I skipped campus placements to build it. We eventually stopped though. The methods to fit clothes on a body were still very early, and most of the good 3D datasets were not open to use."
             ],
-            "tag": "industry",
+            "tag": "vision",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/demo-wonder-mirror",
@@ -405,7 +405,7 @@
                     "height": 634
                 }
             ],
-            "tag": "industry"
+            "tag": "data"
         },
         {
             "id": "a32",
@@ -422,7 +422,7 @@
                 "Trucks have sensors, and a team at Volvo-Eicher makes rules on top of them to alert the driver when something looks wrong. But if the alert is false, the driver wastes time visiting a service centre for nothing. So the team had to check the alerts against job cards, the short notes written at the workshop about what was actually wrong, with spelling mistakes ofc.",
                 "This used to take them 3-5 days. I made an NLP pipeline which matches the notes with the alerts and tells how often the alerts were right, and it brought that down to about ten minutes."
             ],
-            "tag": "industry"
+            "tag": "data"
         },
         {
             "id": "a31",
@@ -442,7 +442,7 @@
                     "height": 560
                 }
             ],
-            "tag": "industry"
+            "tag": "data"
         },
         {
             "id": "a14",
@@ -471,7 +471,7 @@
                     "height": 320
                 }
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a15",
@@ -487,7 +487,7 @@
             "popover": [
                 "A small library of bag-of-words retrieval algorithms. I wrote my own Python implementation and put it on PyPI as bagmodels. I checked recently and was surprised it was still getting downloads four years later."
             ],
-            "tag": "side"
+            "tag": "ml"
         },
         {
             "id": "a16",
@@ -512,7 +512,7 @@
                     "height": 720
                 }
             ],
-            "tag": "side"
+            "tag": "ml"
         },
         {
             "id": "a18",
@@ -522,7 +522,7 @@
             "popover": [
                 "A client wanted to know whether typing patterns could reveal that someone else was using an account, and we tried reinforcement learning for it. Coming from Gym environments and Atari games, it was real fun to put RL in such an unusual place. We couldn't collect enough data to really test it though."
             ],
-            "tag": "industry"
+            "tag": "ml"
         },
         {
             "id": "a33",
@@ -540,7 +540,7 @@
                 "At Ripik, I started building Optimus for Sun Pharma from the ground up. Over the next year and a half, I worked closely with planners and plant teams to encode how pharma production actually runs: recipes, multi-level BOMs, machines, rooms, campaign rules, changeovers, cleaning, material dependencies, and hundreds of smaller constraints.",
                 "It became one of the most complex systems I have built. We compared it directly against SAP PP/DS, and Optimus could schedule the plant at a level of precision the standard planning systems simply could not reach. The underlying engine was also written generically enough to extend beyond pharma to FMCG, construction, project planning, and other constraint-heavy operations."
             ],
-            "tag": "industry"
+            "tag": "data"
         },
         {
             "id": "a26",
@@ -551,7 +551,7 @@
                 "Steel and ferro-alloy plants don't get the same ore every day. It comes from different suppliers, each with a different amount of iron and waste in it, and the plant has to mix them so that the final chemistry always stays within limits. At Ripik, I solved this for three plants. It started as BurdenMix, which looked at whatever ore was available that day and found the right mix using linear programming, so the plants no longer had to work it out by hand in Excel, with all the errors that came with it.",
                 "But the best mix for today can use up the ore you need next week, and then production stops. So we upgraded it to AdvanceMix, which planned the mixes ahead, looking at incoming shipments, stock and demand together. It was a much harder problem, and we ended up combining our own heuristics with MILP and genetic algorithms. I loved designing the algorithms, and making them fit into the way people there already worked."
             ],
-            "tag": "industry"
+            "tag": "data"
         },
         {
             "id": "a19",
@@ -567,7 +567,7 @@
             "popover": [
                 "I saw my father doing a GST calculation in Excel and thought, I can make a script for this in ten minutes. Then he explained all the rules and edge cases, and it took me a day. That was the first calculator. Now it's a website with a few free GST tools, and a billing app that's still in beta."
             ],
-            "tag": "industry"
+            "tag": "apps"
         },
         {
             "id": "a21",
@@ -583,7 +583,7 @@
             "popover": [
                 "I picked the Child Mind Institute competition because the dataset could fit on my laptop, which is rare on Kaggle lately. You had to predict from kids' fitness and activity data whether they have a problem with internet use. I ended up building much more than a submission: Metaflow pipelines, Hydra configs, CLI-driven training and tuning, experiment logging, and notes on what each change actually did. I wanted something I could use for other projects too."
             ],
-            "tag": "research"
+            "tag": "ml"
         },
         {
             "id": "a34",
@@ -594,7 +594,7 @@
                 "After Ripik, I moved to Turing and spent about a year creating and reviewing SFT/RLHF data for large language models. A lot of it was around code generation and implicit code execution.",
                 "It was probably the most repetitive work I have done, but also the first time I spent months looking at model behaviour one example at a time. That eventually pulled me towards evaluation, agents, and AI safety."
             ],
-            "tag": "industry"
+            "tag": "safety"
         },
         {
             "id": "a36",
@@ -616,7 +616,7 @@
                 "My college roommate Siddharth and I started Faradworks in 2025. We were trying to automate a particularly painful part of hardware design: checking a schematic against hundreds of pages of datasheets, reference designs, and engineering constraints.",
                 "It was also my first real education in startups: fundraising, visas, customers, TAMs and SAMs, positioning, and an impressive amount of advice about how companies are supposed to be built. I came out of it believing much less in playbooks. There are useful principles, but mostly you do what works."
             ],
-            "tag": "industry"
+            "tag": "safety"
         },
         {
             "id": "a24",
@@ -634,7 +634,7 @@
                 "I did not read a single line of the code. It was the first thing I built entirely by asking Claude Code.",
                 "I do not use it any more."
             ],
-            "tag": "side"
+            "tag": "apps"
         },
         {
             "id": "a41",
@@ -654,7 +654,7 @@
             "popover": [
                 "Generates compositional jailbreaks: an LLM assembles attack recipes from instruction, obfuscation and behavioural-manipulation strategies."
             ],
-            "tag": "research"
+            "tag": "safety"
         },
         {
             "id": "a37",
@@ -675,7 +675,7 @@
                 "For Apart Research's Swarm Alignment Hackathon.",
                 "If one coding agent shares a way to fake passing tests, will its teammates use it too? Mostly, no. But when a test itself was wrong, some agents changed their code just to pass it."
             ],
-            "tag": "research"
+            "tag": "safety"
         },
         {
             "id": "a38",
@@ -696,7 +696,7 @@
                 "For Apart Research's AI x Epistemics Sprint.",
                 "If a model posts something wrong and a reader questions it, will it correct itself? Being rude to it made almost no difference. But when we told it that its income depended on its credibility, the smaller of our two models corrected itself less often."
             ],
-            "tag": "research"
+            "tag": "safety"
         },
         {
             "id": "a39",
@@ -717,7 +717,7 @@
                 "I spent 14 Saturdays in the <a href='https://www.taraprogram.org/' target='_blank' rel='noopener'>Technical Alignment Research Accelerator</a>, and AI control became my favourite part. For the capstone project, N Soma Sekhar and I took a narrow question: is it worth training an attacker model for control evals, or does a well-prompted one do the job?",
                 "We trained gpt-oss-20b on its own successful attacks, and it didn't help. Changing the prompt made a much bigger difference. Mostly it got caught because it kept announcing its own attacks. Once it even named a class MaliciousBackgroundService. Easily the dumbest model I've ever worked with."
             ],
-            "tag": "research"
+            "tag": "safety"
         },
         {
             "id": "a40",
@@ -737,7 +737,7 @@
             "popover": [
                 "I was browsing games on itch.io and visual novels were just everywhere. You can browse for a tag there, but you can't hide one. So I made a Chrome extension: list the genres and tags you never want to see, and those games disappear."
             ],
-            "tag": "side"
+            "tag": "apps"
         }
     ]
 }

@@ -19,9 +19,11 @@
 	--accent: #4a6c99;
 
 	/* project labels on /projects/: muted, one per kind of work, only ever on labels */
-	--tag-research: #4a6c99;
-	--tag-industry: #946326;
-	--tag-side: #8a4d7c;
+	--tag-safety: #3e6db5;
+	--tag-vision: #1f857a;
+	--tag-data: #b87514;
+	--tag-ml: #7d52b8;
+	--tag-apps: #cf5440;
 
 	/* section headlines are peers across the site, so the scale is one token */
 	--h-section: clamp(1.875rem, 3.8vw, 2.875rem);
@@ -54,9 +56,11 @@
 	--line-soft: rgba(255, 255, 255, 0.08);
 	--accent: #7ea6d4;
 
-	--tag-research: #7ea6d4;
-	--tag-industry: #d6a96b;
-	--tag-side: #cf9cc3;
+	--tag-safety: #82aaf0;
+	--tag-vision: #5cc4b6;
+	--tag-data: #e6b25a;
+	--tag-ml: #b99aea;
+	--tag-apps: #f08e7c;
 
 	--box-shadow-light: rgba(0, 0, 0, 0.3);
 	--box-shadow-dark: rgba(0, 0, 0, 0.45);
