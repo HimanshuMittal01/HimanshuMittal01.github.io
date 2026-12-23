@@ -2,30 +2,30 @@
     "scraps": [
         {
             "id": "a00",
-            "title": "Before GitHub.",
+            "title": "Before GitHub",
             "descriptor": "Websites, tools, unfinished games",
             "year": "2012–2018",
             "popover": [
-                "When I was twelve, a friend showed me my name scrolling across a browser using the <marquee> tag. It amazed me that I could make the browser show whatever I wanted.",
-                "School and entrance-exam prep took up most of my time, but I spent whatever was left making things with friends: websites, painting tools, and games. We always imagined someone using them. Mostly, nobody did.",
-                "Somewhere along the way, my school selected me as one of ten students for a trip to Singapore. I’m still grateful for that. My friends still ask, “What school does that?” Hahaha."
+                "When I was twelve, a friend showed me my name scrolling across a browser using the &lt;marquee&gt; tag. I couldn't believe you could just make a browser show whatever you wanted.",
+                "After that, I spent whatever time was left from school and exam prep making things on the computer: websites, painting tools, and games. I always imagined someone using them, but nobody did :')"
             ],
             "tag": "side"
         },
         {
             "id": "a01",
             "title": "Voice-controlled chess",
-            "descriptor": "Say a move. Board responds.",
+            "descriptor": "Play chess moves by talking",
             "year": "2018",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/python-chess",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "A Python course ended with tic-tac-toe and blackjack. I wanted something with enough logic that I couldn't hold the whole thing in my head at once. Chess seemed like a good idea. Then I decided I should be able to say a move out loud and watch the board respond.",
-                "It became the first thing I ever pushed to GitHub. I still play occasionally, around 2000 on Lichess."
+                "For my first sem project, I built a chess game that you can play with voice commands. I used pygame (painful library btw, coming from Unity C#).",
+                "The inspiration came after I finished Jose Portilla's Python bootcamp on Udemy, where I built tic-tac-toe and blackjack as course work. I wanted to extend that into something with complex logic, and that's why chess.",
+                "It was also the first thing I ever pushed to GitHub. I still play chess occasionally, around 2000 on Lichess."
             ],
             "tag": "side"
         },
@@ -37,13 +37,13 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/8x8-Led-Matrix-Hex-Generator",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "Someone from the electronics department had the hardware and was missing a small piece of software. I told him I could make it in a day. And I did.",
-                "We swapped rooms the next semester.",
-                "Seven years later, we started Faradworks together."
+                "I met Siddharth in our first semester. He was from the electronics department and had an 8×8 LED matrix, but needed a way to draw a pattern and get the hex values for his Arduino code. I told him I could make it in a day, and I did. His only conditions were no jQuery and everything in a single file.",
+                "It was a nice moment. By the time the semester ended, we were roommates.",
+                "And who knew this small collab could be the start of a much bigger one. Seven years later, we started <a href='/writing/faradworks/'>Faradworks</a> together."
             ],
             "tag": "side"
         },
@@ -55,13 +55,13 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/Level_Generation_Through_Music",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "I wanted a game whose levels came from the music itself. So I pulled beats out of a song, turned them into timestamps and packaged the whole thing as a Windows executable.",
-                "Then I wrote a nine-step manual explaining how to use it.",
-                "That manual may be the earliest thing I still have where I was clearly imagining a stranger trying to use what I made."
+                "Games have been a huge part of my life, way more than this website shows. For my second sem project, I wanted to make something more complex than chess, a game whose levels came from the music itself.",
+                "So I pulled beats out of a song using FFT and turned them into timestamps. Then I made two small games on top of it: in one, enemies show up on the beat, and in the other, you switch lanes to collect coins. I packaged the whole thing as a Windows executable. The song I tested with was \"Main Agar Kahoon\" hahaha.",
+                "This was pretty much the last game I made though. I got into ML after that, and liked it too much to come back."
             ],
             "tag": "side"
         },
@@ -73,29 +73,43 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/KochIslands-LSystem",
-                    "label": "Repository"
+                    "label": "GitHub"
+                }
+            ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/koch-island-1.svg",
+                    "alt": "A square grown into a jagged island outline, white lines on a dark background",
+                    "caption": "A square, after three rounds",
+                    "width": 512,
+                    "height": 512
+                },
+                {
+                    "src": "/assets/images/projects/koch-island-2.svg",
+                    "alt": "A square grown into a round, wreath-like outline made of small squares",
+                    "caption": "The same square, with a different rule",
+                    "width": 512,
+                    "height": 512
                 }
             ],
             "popover": [
-                "Exploring bio-inspired simulation.",
-                "Just rewriting rules, a little turtle walking them, and strange, beautiful islands appearing on the screen."
+                "I saw a Coding Train video on pattern generation, and it got me reading about L-systems, which were originally made to describe how plants grow. You start with a square, replace every line with a more crooked version of itself, and keep repeating until it looks like an island. No use for it, purely fun. I just found them beautiful."
             ],
             "tag": "side"
         },
         {
             "id": "a05",
-            "title": "Agents crossing a 2D map",
-            "descriptor": "Tiles that hurt, slow, or block",
+            "title": "4×4 grid world",
+            "descriptor": "An agent that didn't mind walking through fire",
             "year": "2019",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/agents_2d_map",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "I had seen Atari games being played by a single agent and wanted to try it myself. So: tiles that behaved differently. Fire took health, ice took time, mountains blocked the way entirely.",
-                "I got as far as a 4×4 map and a table of state values. The agent found a short route to the goal, but didn’t care enough about walking through fire. Getting somewhere quickly and getting there safely were two different things to teach it."
+                "I saw an AI playing Atari games, got curious, and read Richard Sutton's book on reinforcement learning. Then I made a tiny 4×4 map with some fire on it, and trained an agent to reach the goal. It found the shortest path, but didn't care much about walking through fire. I had forgotten this project even existed, but looking at the code now, I never really punished it for that."
             ],
             "tag": "side"
         },
@@ -107,45 +121,46 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/Personal-Genie",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "Could a few questions capture someone's preferences as a vector, then match it against TVs, phones and laptops? That was the idea behind Personal Genie. I later learned about content-based and collaborative filtering. Turns out I had wandered into recommender systems.",
-                "Built for a hackathon at SRM, which meant flying to Chennai for the final round. We finished in the top ten."
+                "The SRM hackathon was the first hackathon I ever flew for, and my first time in Chennai.",
+                "We wanted to try something new and mind-blowing, so we made a site that asks you 5 questions about your personality and 5 questions about what you want in a gadget, and voila, it recommends the best one for your personality type. We didn't know any theory about recommender systems, so we just made up our own way of turning the answers into numbers and matching them with products. Fortunately, we finished in the top ten."
             ],
             "tag": "side"
         },
         {
             "id": "a06",
             "title": "Mentify",
-            "descriptor": "A weekend hackathon build, and my last all-nighter",
+            "descriptor": "A mental-health app, and my last all-nighter",
             "year": "2019",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/Mentify",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "Built a mental-health app over a weekend at HackCBS hackathon, with activities, an analysis screen and a chatbot. I was learning Flutter because mobile dev was hot back then.",
-                "We spent the night sitting in corridors. That turned out to be my last overnight hackathon."
+                "We made a mental-health app over a weekend at HackCBS, with activities, an analysis screen and a chatbot. We picked mental health because we were seeing it around us at that time, and we could feel it too. I was also learning Flutter, because mobile dev was hot back then.",
+                "We spent the whole night sitting in corridors, and that turned out to be my last overnight hackathon."
             ],
             "tag": "side"
         },
         {
             "id": "a07",
             "title": "TensorRT Swish plugin",
-            "descriptor": "Custom C++ plugin, ~3× faster LeNet-5 inference",
+            "descriptor": "Custom C++ plugin that makes a model more efficient",
             "year": "2019",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/Swish-Plugin-TensorRT-",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "An NVIDIA bootcamp gave us 45 days to build a native TensorRT plugin. My teammate and I spent half of them solving the wrong problem, until a session with NVIDIA engineers cleared things up. I must have read the developer guide fifteen times. We wrote a Swish plugin in C++ and measured roughly 3× faster inference on LeNet-5.",
+                "An NVIDIA bootcamp gave us 45 days to build a native TensorRT plugin. My teammate and I spent half of them solving the wrong problem, until a session with NVIDIA engineers cleared things up. I must have read the developer guide fifteen times.",
+                "In the end, we wrote a C++ plugin for the Swish activation function, which TensorRT didn't support back then. It made LeNet-5 3% faster.",
                 "We came first. There were two teams."
             ],
             "tag": "side"
@@ -160,21 +175,16 @@
             "links": [
                 {
                     "url": "https://www.youtube.com/@deepconnect5639",
-                    "label": "The sessions"
-                },
-                {
-                    "url": "https://drive.google.com/file/d/1mGJD6HXhOX3usdhMEzNtnJZ2UrviCMjL/view?usp=sharing",
-                    "label": "The poster"
+                    "label": "YouTube"
                 },
                 {
                     "url": "https://github.com/DeepConnectAI",
-                    "label": "The community"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "I love teaching. At the end of 2019, LeadingIndia.AI appointed me to mentor four winter interns on food recognition. We worked with Mask R-CNN, with sessions on convolutions and loss functions along the way. Two months later, they presented their work to an evaluation panel.",
-                "We launched DeepConnect in the second half of 2020, the same semester I was a teaching assistant. The motto was 'you teach, you learn'. We ran teaching sessions and put the videos on YouTube. Then internships took us in different directions.",
-                "In 2022, I tutored Python for a few months. One client was in Singapore, so some sessions meant getting up at 3 a.m."
+                "It started as an ML Club WhatsApp group, where we used to share blogs, GitHub repos, hackathons etc. Then we got ambitious and turned it into a bigger community, DeepConnect. We used to make a new ML challenge every week, starting from NumPy and going up to random forest from scratch, and took live sessions along with it.",
+                "People used to tell me I had a knack for explaining things step by step. Before DeepConnect, I had mentored 4 winter interns at LeadingIndia.AI on a food recognition project (<a href='https://drive.google.com/file/d/1mGJD6HXhOX3usdhMEzNtnJZ2UrviCMjL/view?usp=sharing' target='_blank' rel='noopener'>poster</a>). I was also a TA for the ML class in 2020 (<a href='https://drive.google.com/file/d/1r53SHShCU-A8QmKVZz7laRFjSKPJBAa8/view?usp=sharing' target='_blank' rel='noopener'>certificate</a>), and later I tutored Python as a freelancer for a few months."
             ],
             "tag": "side"
         },
@@ -182,56 +192,55 @@
             "id": "a09",
             "title": "Face recognition for attendance",
             "descriptor": "Three projects, three Python frameworks",
-            "year": "2019, 2022, 2024",
+            "year": "2019–2022",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/Week5-Project",
-                    "label": "Flask project (2019)"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "Face recognition kept finding its way back to me. In 2019, I built a Flask app with a teammate while barely knowing Flask or databases. In 2022, I fixed a client's Django API. In 2024, I built and deployed a secured FastAPI service for a client.",
-                "Somehow, that added up to three Python web frameworks and three face-recognition libraries. None of it was planned."
+                "The first one was FaceRek, a Flask app we made for Siraj Raval's \"Make Money with Machine Learning\" course (yes, that one lol). I got randomly teamed up with Sanjeev, who was senior to me and from a semi-tech background. I barely knew Flask and had never really used a database, but we still managed to submit it, with login, face recognition and even Stripe payments.",
+                "Two years later, as a freelancer, I got to fix a client's face recognition API in Django. Image orientation was messed up, so results were inconsistent, and every request was filling up the server. I fixed it, and then offered to make a new one from scratch in FastAPI. They ended up using it in their HRM product."
             ],
             "tag": "side"
         },
         {
             "id": "a10",
             "title": "BEL detection and tracking",
-            "descriptor": "Restricted-area surveillance with RGB and infrared",
+            "descriptor": "Finding people and vehicles in restricted areas",
             "year": "2020",
             "popover": [
-                "A project from Bharat Electronics Limited through Bennett University, under Dr. Vipul Kumar Mishra. We tried YOLOv4 and YOLOv5 for detection, with DeepSORT for tracking, using RGB footage by day and infrared by night. Training eventually moved to a remote DGX system after we couldn't get GPU quota on Google Cloud.",
-                "Our detector could spot someone partly hidden behind cover and miss someone standing right in front of it. We revised the dataset several times, varying backgrounds and lighting, until it handled both."
+                "Bharat Electronics had given our university a contract to detect and track people and vehicles in restricted areas 24/7, and recognize their activity. I worked on it under Dr. Vipul Kumar Mishra. There's an NDA, so I can't say much about how we did it.",
+                "But one thing I still remember: our model could easily find a person hiding behind cover, but not a person standing right in front. We had to change the training dataset a few times before it could do both, and finished just in time for the deadline."
             ],
             "tag": "industry"
         },
         {
             "id": "a11",
             "title": "Skill Sight",
-            "descriptor": "What next to learn, and who else is learning it",
+            "descriptor": "What to learn next",
             "year": "2020",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/knowledge-miners",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "Bennett was paying for everyone's Coursera courses, so we built a way to see what friends were learning and find someone taking the same course to build something with. We also gathered campus tech events scattered across WhatsApp groups into one place.",
-                "We launched at skillsight.in (the domain belongs to somebody else now), university email addresses only, with course tracks, progress and chat.",
-                "We never figured out how to keep the course catalogue updated across different platforms, or why a student would pay for it."
+                "During lockdown, Bennett was paying for our Coursera courses, and I was doing a lot of ML ones but not getting much out of them. Now I know there's a word for it, \"tutorial hell\". Most of them were repeating the same things, so I wanted something that tells me which course is actually worth doing next for me.",
+                "So three of us made Skill Sight. You could follow a track, see what your friends were learning and chat with them. We put it on skillsight.in (somebody else owns the domain now), and around 30 people from our university signed up. We couldn't really figure out how to source the courses and keep them updated. And honestly, we weren't that motivated to figure it out, because we had no idea why a student would pay for it."
             ],
             "tag": "side"
         },
         {
             "id": "a13",
-            "title": "CTR optimization",
-            "descriptor": "Choosing ad audiences from past campaign logs",
+            "title": "Ad CTR optimization",
+            "descriptor": "Matching ads with the right audience",
             "year": "2020",
             "popover": [
-                "A project for Times Internet under Dr. Gaurav Singhal's guidance: could we choose better audiences for ads using only past campaign logs? We used counterfactual bandits to learn a targeting policy, estimating what a different choice might have earned.",
-                "Of 6.8 million rows, only 6,696 recorded ads actually being shown. With so little usable data, we generated combinations from those rows to create 343,000 trajectories. The reward model fit the training data well but failed on the held-out month. It seemed to be learning our generated combinations rather than anything that carried over to real data."
+                "Times Internet gave us data from their old ad campaigns, and we had to match ads with the right audience so that more people click on them. We used counterfactual bandits for it, under Dr. Gaurav Singal.",
+                "There were 6.8 million rows, but only around 7,000 of them had a usable CTR, which is too little to train a deep learning model. So the main part of the work was generating the training data. We combined the audiences within each campaign and got to around 343,000 examples. The model did well on data similar to what it was trained on, but a completely new month was still hard for it."
             ],
             "tag": "industry"
         },
@@ -244,59 +253,63 @@
                 {
                     "url": "https://link.springer.com/article/10.1007/s00484-022-02364-5",
                     "label": "The paper"
+                },
+                {
+                    "url": "https://github.com/HimanshuMittal01/crop-radiation-prediction",
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "Under the guidance of Dr. Gaurav Singhal, I built the training pipeline: regression splines, gradient boosting and a small neural network, all driven by one config file.",
-                "The work was published in the International Journal of Biometeorology. My first peer-reviewed paper."
+                "Net radiation is basically how much energy a field keeps from the sun. The instruments that measure it are costly and not easy to handle, so we tried to predict it from just two things: solar radiation and canopy temperature (how hot the plants are).",
+                "I worked on the ML part under Dr. Gaurav Singal, and we tried everything from regression splines to a small neural network, on five different crops. It got published in the International Journal of Biometeorology, my first peer-reviewed paper."
             ],
             "tag": "research"
         },
         {
             "id": "a42",
             "title": "Qualiphal",
-            "descriptor": "Finding rot on fruit before it ships",
-            "year": "2020 → 2021",
+            "descriptor": "Finding rotten fruits before you eat them",
+            "year": "2020",
             "links": [
                 {
                     "url": "https://drive.google.com/file/d/1eL7kKTpromPBYl1DvLf8gZGXHS2KmehH/view",
-                    "label": "The paper"
+                    "label": "Paper (unpublished)"
                 },
                 {
                     "url": "https://github.com/qualiphal",
-                    "label": "Code"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "A team project with Abhimanyu Banerjee and Anudit Nagar: spot mould, gangrene and blemishes on fruit from a photo, so stock that is going bad leaves the supply chain first.",
-                "We segmented lemon defects with U-Net and FPN on an EfficientNet-b3 backbone. FPN caught the tiny regions U-Net missed, 0.784 validation IoU against 0.765, and several detectors trained on different fruit datasets voted on the final call."
+                "The name is a pun, Quali + फल (phal, which means fruit in Hindi). You take a photo of a fruit and it tells you if it's rotting, so that it can be thrown out before it's too late.",
+                "I made it with Abhimanyu Banerjee and Anudit Nagar for our ML course. My part was the model that marks the bad spots on a lemon, like mould and gangrene. We tried U-Net and FPN, and FPN was better at catching the tiny spots."
             ],
-            "tag": "research"
-        },
-        {
-            "id": "a30",
-            "title": "Industrial PPE detection",
-            "descriptor": "Detecting missing safety gear (helmets, vests, gloves, glasses) in camera feeds",
-            "year": "2021",
-            "links": [
-                {
-                    "url": "https://medium.com/@himanshum1312/ai-intern-experience-at-datakalp-411017dd5ab8",
-                    "label": "Internship write-up"
-                }
-            ],
-            "popover": [
-                "At Datakalp, I worked on PPE detection under Dr. Kalpit Desai's guidance. Helmet data was available. For safety vests, gloves and glasses, we ended up hunting through Getty Images and other sites.",
-                "Different sites had different safety rules, so the pipeline had to support different combinations of PPE checks. I worked through data collection, modelling and GStreamer pipelines to get it running."
-            ],
-            "tag": "industry"
+            "tag": "side"
         },
         {
             "id": "a12",
             "title": "Video annotation tool",
-            "descriptor": "Marking the nine steps of handwashing",
+            "descriptor": "Annotating the nine steps of handwashing",
             "year": "2021",
             "popover": [
-                "I spent about fifteen to twenty days building a web-based video annotation tool at Datakalp. The team used it to mark the nine steps of handwashing in footage."
+                "This was for a hospital project at Datakalp, where we had to mark the nine steps of handwashing in videos. The existing video annotation tools were not optimized for our use case, so I was told to build one, and I built it in 15-20 days using native JS."
+            ],
+            "tag": "industry"
+        },
+        {
+            "id": "a30",
+            "title": "Industrial PPE detection",
+            "descriptor": "Detecting missing safety gear in camera feeds",
+            "year": "2021",
+            "links": [
+                {
+                    "url": "https://medium.com/@himanshum1312/ai-intern-experience-at-datakalp-411017dd5ab8",
+                    "label": "The write-up"
+                }
+            ],
+            "popover": [
+                "On 31st December 2020, I got a call from Dr. Kalpit Desai, the founder of Datakalp. I hadn't applied anywhere, apparently my resume had reached them through the NVIDIA bootcamp (the TensorRT one). I got the offer on the same call and joined the next day.",
+                "We worked on a system that watches live camera feeds and raises an alert if someone is not wearing their safety gear. Different sites had different rules, so it had to work with any combination of helmets, vests, gloves and glasses. Helmet data was easy to find, but the rest we had to collect ourselves, which taught me that good data matters more than trying different models. The internship was for 3 months, but it got extended to 6."
             ],
             "tag": "industry"
         },
@@ -306,15 +319,14 @@
             "descriptor": "3D virtual try-on",
             "year": "2021 → 2022",
             "popover": [
-                "I never liked trying on clothes. My teammate and I worked on a way to try them on a 3D version of yourself instead, using body reconstruction and virtual garment fitting.",
-                "It was our final-year project, but I thought there was a company in it. I skipped campus placements because I wanted to build my own thing.",
-                "We eventually stopped. The garment-fitting methods we needed were still at the research stage, and most of the useful 3D datasets we found were proprietary."
+                "I never liked trying on clothes in malls. They had waiting queues and unnecessary pressure. My teammate Varun and I worked on a way to try them on a 3D version of yourself instead, made from just one photo.",
+                "It was our final-year project, but I thought it was a billion-dollar idea, so I skipped campus placements to build it. We eventually stopped though. The methods to fit clothes on a body were still very early, and most of the good 3D datasets were not open to use."
             ],
             "tag": "industry",
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/demo-wonder-mirror",
-                    "label": "Demo code"
+                    "label": "GitHub"
                 },
                 {
                     "url": "https://medium.com/@bawagupta69/wonder-mirror-4d4ac985376b",
@@ -344,18 +356,17 @@
             "descriptor": "Dealer response times and performance, mapped across India",
             "year": "2022",
             "popover": [
-                "At VECV, I built an interactive map showing dealer performance across India, including how often they reached breakdowns on time within their zones. It went out monthly to the head office and regional centres.",
-                "I built the mapping interface using Folium with custom Leaflet plugins for specialized markers, since the standard map markers didn't support what we needed."
+                "When an Eicher truck breaks down on the road, a nearby dealer goes out to fix it. That's EOS, Eicher On-Road Service. At Volvo-Eicher, I made an interactive map of India to show dealer performance on different metrics, mainly how often they reached in time given how far the truck was.",
+                "I made it in Folium with custom Leaflet plugins, because we wanted nested filters in the sidebar and Altair graphs when you hover on a dealer. It went out every month to the head office and regional centres, and they were super happy to get it."
             ],
-            "tag": "industry"
-        },
-        {
-            "id": "a31",
-            "title": "Vehicle application analytics",
-            "descriptor": "Analysing truck behaviour and costs on specific routes",
-            "year": "2022",
-            "popover": [
-                "At VECV, I combined CAN logs from BS4 and BS6 trucks with gearbox tables and chassis records to analyse driving patterns, fuel consumption and mileage on specific routes. I built a Streamlit app around it, which sales teams used in customer presentations and Product Development used to understand vehicle behaviour."
+            "images": [
+                {
+                    "src": "/assets/images/projects/eos-map.png",
+                    "alt": "Dark map of central India with truck-shaped dealer pins and small green and red dots along the highways",
+                    "caption": "Pins are dealers, dots are breakdowns. Green means they reached in time. Map data © OpenStreetMap, CARTO",
+                    "width": 905,
+                    "height": 634
+                }
             ],
             "tag": "industry"
         },
@@ -371,23 +382,48 @@
                 }
             ],
             "popover": [
-                "At VECV, we needed to check whether vehicle alerts matched what technicians actually found in the workshop. I built an NLP pipeline to compare workshop notes with alerts, bringing the analysis down from 3–5 days to about ten minutes."
+                "Trucks have sensors, and a team at Volvo-Eicher makes rules on top of them to alert the driver when something looks wrong. But if the alert is false, the driver wastes time visiting a service centre for nothing. So the team had to check the alerts against job cards, the short notes written at the workshop about what was actually wrong, with spelling mistakes ofc.",
+                "This used to take them 3-5 days. I made an NLP pipeline which matches the notes with the alerts and tells how often the alerts were right, and it brought that down to about ten minutes."
+            ],
+            "tag": "industry"
+        },
+        {
+            "id": "a31",
+            "title": "Vehicle data analytics",
+            "descriptor": "How vehicles are really driven on a route",
+            "year": "2022",
+            "popover": [
+                "Vehicles log data every second, and we wanted to know how they were actually being driven on a route: the driving pattern, fuel consumption and mileage. I made a Streamlit app for it at Volvo-Eicher, for both BS4 and BS6 trucks.",
+                "The challenge was processing it all efficiently, because it was a huge amount of second-level data and we could be adding it up over many days. So I aggregated it beforehand, which took some maths to get right. My manager told me the sales team used it in customer presentations, and Product Development used it too."
+            ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/vehicle-route.png",
+                    "alt": "Map around Mathura with a highway route in red, covered by a chain of small blue squares",
+                    "caption": "Part of Agra to Delhi. Each blue box is data I had already added up",
+                    "width": 800,
+                    "height": 560
+                }
             ],
             "tag": "industry"
         },
         {
             "id": "a14",
             "title": "Tri-colour palette",
-            "descriptor": "One colour in, five out",
+            "descriptor": "One colour in, six out",
             "year": "2022",
             "links": [
                 {
                     "url": "https://himanshumittal01.github.io/tri-color-palette/",
                     "label": "Try it"
+                },
+                {
+                    "url": "https://github.com/HimanshuMittal01/tri-color-palette",
+                    "label": "GitHub"
                 }
             ],
             "popover": [
-                "I was choosing colours for data visualizations and built a little tool to help."
+                "A small tool I made over two days to pick colours for charts. You give it one colour, and it picks two from the opposite side of the colour wheel. Then it takes the exact opposite colour and does the same thing, so you end up with six."
             ],
             "tag": "side"
         },
@@ -415,7 +451,7 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/speech_to_emotion_classifier",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
@@ -497,7 +533,7 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/kaggle-cmi-piu",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
@@ -532,7 +568,7 @@
                 }
             ],
             "popover": [
-                "Seven years after we first built that little LED-matrix tool together, Siddharth and I started Faradworks. We were trying to automate a particularly painful part of hardware design: checking a schematic against hundreds of pages of datasheets, reference designs, and engineering constraints.",
+                "My college roommate Siddharth and I started Faradworks in 2025. We were trying to automate a particularly painful part of hardware design: checking a schematic against hundreds of pages of datasheets, reference designs, and engineering constraints.",
                 "It was also my first real education in startups: fundraising, visas, customers, TAMs and SAMs, positioning, and an impressive amount of advice about how companies are supposed to be built. I came out of it believing much less in playbooks. There are useful principles, but mostly you do what works."
             ],
             "tag": "industry",
@@ -547,7 +583,7 @@
             "links": [
                 {
                     "url": "https://github.com/HimanshuMittal01/kanban-calendar",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
@@ -591,7 +627,7 @@
                 },
                 {
                     "url": "https://github.com/HimanshuMittal01/mas-cheating-spread-detector",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
@@ -614,7 +650,7 @@
                 },
                 {
                     "url": "https://github.com/HimanshuMittal01/defended-minds-eval",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
@@ -637,7 +673,7 @@
                 },
                 {
                     "url": "https://github.com/HimanshuMittal01/trained-attackers-ai-control",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [
@@ -660,7 +696,7 @@
                 },
                 {
                     "url": "https://github.com/HimanshuMittal01/itch-genre-filter",
-                    "label": "Repository"
+                    "label": "GitHub"
                 }
             ],
             "popover": [

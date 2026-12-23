@@ -189,6 +189,11 @@ details[open] .row-title::after { content: " −"; }
     border-radius: 0.375rem;
 }
 
+/* a single picture takes the full width, in its own shape */
+.row-figures figure:only-child { grid-column: 1 / -1; }
+
+.row-figures figure:only-child img { aspect-ratio: auto; }
+
 .row-figures figcaption {
     margin-top: 0.4rem;
     font-size: 0.75rem;

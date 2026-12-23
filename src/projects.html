@@ -51,7 +51,7 @@ labels:
                             <span class="tag tag--{{ s.tag }}">{{ labels[s.tag] }}</span>
                         </summary>
                         <div class="archive-body row-body">
-                            {% for p in s.popover %}<p>{{ p | escape }}</p>{% endfor %}
+                            {% for p in s.popover %}<p>{{ p }}</p>{% endfor %}
                             {% if s.images %}<div class="row-figures">{% for im in s.images %}<figure><img src="{{ im.src }}" alt="{{ im.alt | escape }}" width="{{ im.width }}" height="{{ im.height }}"><figcaption>{{ im.caption | escape }}</figcaption></figure>{% endfor %}</div>{% endif %}
                             {% for l in s.links %}{% assign lscheme = l.url | slice: 0, 4 %}<a class="archive-link" href="{{ l.url }}"{% if lscheme == "http" %} target="_blank" rel="noopener"{% endif %}>{{ l.label }} {% if lscheme == "http" %}&#8599;{% else %}&#8594;{% endif %}</a>{% endfor %}
                         </div>
@@ -78,7 +78,11 @@ labels:
             rows.forEach(r => r.hidden = b.dataset.filter !== "all" && r.dataset.tag !== b.dataset.filter);
         }));
         // a link to /projects/#some-entry opens that entry
-        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        if (target) target.querySelector("details")?.setAttribute("open", "");
+        const openTarget = () => {
+            const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target) target.querySelector("details")?.setAttribute("open", "");
+        };
+        openTarget();
+        window.addEventListener("hashchange", openTarget);
     })();
 </script>
