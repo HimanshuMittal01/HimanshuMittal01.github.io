@@ -17,24 +17,10 @@ labels:
         <div class="home-inner">
             <h1 class="visually-hidden">Projects</h1>
 
-            <h2 class="projects-heading">Recent</h2>
-            <ol class="featured-grid">
-                {% assign featured = breadth.scraps | where: "featured" | sort: "featured" %}
-                {% for s in featured %}
-                <li class="featured-card">
-                    <p class="featured-meta"><span class="tag tag--{{ s.tag }}">{{ labels[s.tag] }}</span><span>{{ s.year }}</span></p>
-                    <h3 class="featured-title">{{ s.title | escape }}</h3>
-                    <p class="featured-result">{{ s.result | escape }}</p>
-                    <div class="featured-actions">
-                        {% for l in s.links %}{% assign lscheme = l.url | slice: 0, 4 %}<a class="pill-button{% if forloop.first %} pill-button--primary{% endif %}" href="{{ l.url }}"{% if lscheme == "http" %} target="_blank" rel="noopener"{% endif %}>{{ l.label }} {% if lscheme == "http" %}&#8599;{% else %}&#8594;{% endif %}</a>{% endfor %}
-                    </div>
-                </li>
-                {% endfor %}
-            </ol>
-
-            <h2 class="projects-heading">Everything, newest first</h2>
             <div class="filter-row" role="group" aria-label="Show projects">
                 <button class="pill-button pill-button--primary" aria-pressed="true" data-filter="all">All <span>{{ breadth.scraps.size }}</span></button>
+                {% assign turning = breadth.scraps | where: "turningPoint", true | size %}
+                <button class="pill-button" aria-pressed="false" data-filter="turning"><i class="dot dot--star" aria-hidden="true"></i>Turning points <span>{{ turning }}</span></button>
                 {% for label in labels %}{% assign n = breadth.scraps | where: "tag", label[0] | size %}
                 <button class="pill-button" aria-pressed="false" data-filter="{{ label[0] }}"><i class="dot dot--{{ label[0] }}" aria-hidden="true"></i>{{ label[1] }} <span>{{ n }}</span></button>
                 {% endfor %}
@@ -47,17 +33,17 @@ labels:
                 {% if start != group %}
                 {% unless forloop.first %}</ol></section>{% endunless %}
                 <section class="year-group">
-                    <h3 class="row-year">{{ start }}</h3>
+                    <h2 class="row-year">{{ start }}</h2>
                     <ol>
                 {% assign group = start %}
                 {% endif %}
-                <li data-tag="{{ s.tag }}" id="{{ s.title | slugify }}">
+                <li data-tag="{{ s.tag }}"{% if s.turningPoint %} data-turning{% endif %} id="{{ s.title | slugify }}">
                     <details>
                         <summary>
-                            <i class="dot dot--{{ s.tag }}" aria-hidden="true"></i>
+                            <i class="dot dot--{{ s.tag }}{% if s.turningPoint %} dot--star{% endif %}" aria-hidden="true"></i>
                             <span class="row-title">{{ s.title | escape }}{% if s.year.size > 4 %} <span class="row-span">{{ s.year }}</span>{% endif %}</span>
                             <span class="row-desc">{{ s.descriptor | escape }}</span>
-                            <span class="visually-hidden">{{ labels[s.tag] }}</span>
+                            <span class="visually-hidden">{{ labels[s.tag] }}{% if s.turningPoint %}, turning point{% endif %}</span>
                         </summary>
                         <div class="archive-body row-body">
                             {% for p in s.popover %}<p>{{ p }}</p>{% endfor %}
@@ -86,7 +72,8 @@ labels:
                 x.setAttribute("aria-pressed", on);
                 x.classList.toggle("pill-button--primary", on);
             });
-            rows.forEach(r => r.hidden = b.dataset.filter !== "all" && r.dataset.tag !== b.dataset.filter);
+            const f = b.dataset.filter;
+            rows.forEach(r => r.hidden = !(f === "all" || (f === "turning" ? "turning" in r.dataset : r.dataset.tag === f)));
             years.forEach(y => y.hidden = !y.querySelector("li:not([hidden])"));
         }));
         // a link to /projects/#some-entry opens that entry

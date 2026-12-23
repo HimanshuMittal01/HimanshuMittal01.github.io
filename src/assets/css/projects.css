@@ -1,34 +1,10 @@
-/* /projects/: recent cards, then the whole chronology as rows that open. */
-
-.home .projects-heading {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: clamp(1.625rem, 3vw, 2.25rem);
-    margin: clamp(3.5rem, 9vh, 5.5rem) 0 1.5rem;
-}
-
-.home .projects-heading:first-of-type { margin-top: 0; }
+/* /projects/: the whole chronology as rows that open. */
 
 /* ---------- labels ---------- */
 
-.tag {
-    --tag: var(--tag-side);
-    display: inline-flex;
-    align-items: center;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid color-mix(in srgb, var(--tag) 35%, transparent);
-    background: color-mix(in srgb, var(--tag) 10%, transparent);
-    color: var(--tag);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.tag--research, .dot--research { --tag: var(--tag-research); }
-.tag--industry, .dot--industry { --tag: var(--tag-industry); }
-.tag--side, .dot--side { --tag: var(--tag-side); }
+.dot--research { --tag: var(--tag-research); }
+.dot--industry { --tag: var(--tag-industry); }
+.dot--side { --tag: var(--tag-side); }
 
 .dot {
     display: inline-block;
@@ -37,6 +13,15 @@
     border-radius: 50%;
     background: var(--tag);
     margin-right: 0.5rem;
+}
+
+/* a turning point: the same label, as a star */
+.dot--star {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 0;
+    background: var(--tag, currentColor);
+    clip-path: polygon(50% 2%, 63% 36%, 98% 38%, 70% 60%, 80% 95%, 50% 75%, 20% 95%, 30% 60%, 2% 38%, 37% 36%);
 }
 
 /* ---------- buttons: the hero's, a size down ---------- */
@@ -70,54 +55,6 @@
 
 .home .pill-button--primary:hover,
 .home .pill-button--primary:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-
-/* ---------- recent ---------- */
-
-.featured-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-    gap: 1rem;
-}
-
-.featured-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem 1.5rem 1.6rem;
-    border: 1px solid var(--line);
-    background: var(--paper-2);
-    transition: border-color 0.3s ease;
-}
-
-.featured-card:hover { border-color: var(--ink-faint); }
-
-.featured-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 0 0 1.25rem;
-    font-size: 0.8125rem;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-}
-
-.home .featured-title {
-    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
-    line-height: 1.2;
-}
-
-.featured-result {
-    flex: 1;
-    margin: 0.75rem 0 1.5rem;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-}
-
-.featured-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* ---------- everything ---------- */
 
@@ -162,6 +99,7 @@
 .project-rows summary::-webkit-details-marker { display: none; }
 .project-rows summary:hover { background: var(--paper-2); }
 .project-rows summary .dot { position: relative; top: -0.05rem; margin: 0; }
+.project-rows summary .dot--star { top: 0.1rem; margin: 0 -0.2rem; }
 
 .row-title { font-weight: 500; transition: color 0.2s ease; }
 .row-title::after { content: " +"; color: var(--ink-faint); font-weight: 400; }

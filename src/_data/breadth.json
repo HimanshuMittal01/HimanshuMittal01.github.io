@@ -3,6 +3,7 @@
         {
             "id": "a00",
             "title": "Before GitHub",
+            "turningPoint": true,
             "descriptor": "Websites, tools, unfinished games",
             "year": "2012–2018",
             "popover": [
@@ -27,11 +28,21 @@
                 "The inspiration came after I finished Jose Portilla's Python bootcamp on Udemy, where I built tic-tac-toe and blackjack as course work. I wanted to extend that into something with complex logic, and that's why chess.",
                 "It was also the first thing I ever pushed to GitHub. I still play chess occasionally, around 2000 on Lichess."
             ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/chess-board.png",
+                    "alt": "A pixel-art chess board a few moves into a game, with a label saying it is white to play",
+                    "caption": "If you're wondering why the knight looks like a dinosaur, I drew all the pieces myself in a 32×32 grid",
+                    "width": 950,
+                    "height": 680
+                }
+            ],
             "tag": "side"
         },
         {
             "id": "a02",
             "title": "8×8 LED matrix hex generator",
+            "turningPoint": true,
             "descriptor": "Draw pixels, get Arduino hex",
             "year": "2018",
             "links": [
@@ -44,6 +55,15 @@
                 "I met Siddharth in our first semester. He was from the electronics department and had an 8×8 LED matrix, but needed a way to draw a pattern and get the hex values for his Arduino code. I told him I could make it in a day, and I did. His only conditions were no jQuery and everything in a single file.",
                 "It was a nice moment. By the time the semester ended, we were roommates.",
                 "And who knew this small collab could be the start of a much bigger one. Seven years later, we started <a href='/writing/faradworks/'>Faradworks</a> together."
+            ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/led-heart.png",
+                    "alt": "An 8 by 8 grid with a heart drawn in orange, and the hex values for it below",
+                    "caption": "Draw a heart, get the hex values",
+                    "width": 740,
+                    "height": 640
+                }
             ],
             "tag": "side"
         },
@@ -315,6 +335,7 @@
         {
             "id": "a30",
             "title": "Industrial PPE detection",
+            "turningPoint": true,
             "descriptor": "Detecting missing safety gear in camera feeds",
             "year": "2021",
             "links": [
@@ -441,6 +462,15 @@
             "popover": [
                 "A small tool I made over two days to pick colours for charts. You give it one colour, and it picks two from the opposite side of the colour wheel. Then it takes the exact opposite colour and does the same thing, so you end up with six."
             ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/tri-colour.png",
+                    "alt": "Number inputs for a starting colour, and the six colours the tool picked from it",
+                    "caption": "The first colour is mine, the other five are picked by the tool",
+                    "width": 1000,
+                    "height": 320
+                }
+            ],
             "tag": "side"
         },
         {
@@ -471,23 +501,33 @@
                 }
             ],
             "popover": [
-                "I trained a speech classifier on RAVDESS to recognise eight emotions, then connected it to an animated face. It updates every half-second as you speak."
+                "I trained a speech classifier on RAVDESS to recognise eight emotions, then connected it to an animated face. You give it a recording, and the face changes every half-second. Fun project combining AI and 3D."
+            ],
+            "images": [
+                {
+                    "src": "/assets/images/projects/speech-audience.jpg",
+                    "alt": "Twelve copies of the same bald 3D head in front of a red theatre curtain, mouths open",
+                    "caption": "The audience, reacting to a speech",
+                    "width": 960,
+                    "height": 720
+                }
             ],
             "tag": "side"
         },
         {
             "id": "a18",
             "title": "Keystroke anomaly detection",
-            "descriptor": "A client asked if typing patterns could catch an impostor",
+            "descriptor": "Can you catch an impostor by how they type?",
             "year": "2022",
             "popover": [
-                "A client wanted to know whether typing patterns could reveal that someone else was using an account. I explored it using reinforcement learning."
+                "A client wanted to know whether typing patterns could reveal that someone else was using an account, and we tried reinforcement learning for it. Coming from Gym environments and Atari games, it was real fun to put RL in such an unusual place. We couldn't collect enough data to really test it though."
             ],
             "tag": "industry"
         },
         {
             "id": "a33",
             "title": "Optimus",
+            "turningPoint": true,
             "descriptor": "Planning and scheduling for pharma plants",
             "year": "2022 → 2024",
             "links": [
@@ -500,28 +540,16 @@
                 "At Ripik, I started building Optimus for Sun Pharma from the ground up. Over the next year and a half, I worked closely with planners and plant teams to encode how pharma production actually runs: recipes, multi-level BOMs, machines, rooms, campaign rules, changeovers, cleaning, material dependencies, and hundreds of smaller constraints.",
                 "It became one of the most complex systems I have built. We compared it directly against SAP PP/DS, and Optimus could schedule the plant at a level of precision the standard planning systems simply could not reach. The underlying engine was also written generically enough to extend beyond pharma to FMCG, construction, project planning, and other constraint-heavy operations."
             ],
-            "tag": "industry",
-            "featured": 6,
-            "result": "A pharma-plant scheduler, compared head to head with SAP PP/DS, that scheduled at a precision the standard systems could not reach."
+            "tag": "industry"
         },
         {
             "id": "a26",
             "title": "BurdenMix",
-            "descriptor": "Blending ore against a chemistry window",
-            "year": "2023",
+            "descriptor": "Mixing ore without stopping the plant",
+            "year": "2023 → 2024",
             "popover": [
-                "Two of our clients at Ripik, IMFA and ESL (Vedanta), needed their ferro-alloy ore blends to land inside a chemistry window on every run: iron content and gangue content were both bounded and non-negotiable, using whichever suppliers and stockpiles happened to be available that day."
-            ],
-            "tag": "industry"
-        },
-        {
-            "id": "a35",
-            "title": "AdvanceMix",
-            "descriptor": "Planning ore from shipment to production",
-            "year": "2024",
-            "popover": [
-                "Another product I made in Ripik. It took the blend problem beyond deciding today's recipe. Incoming shipments, quality grades, inventory, production demand, future campaigns, and the downtime caused by material availability all had to be planned together.",
-                "We used a mix of custom heuristics, MILP, and genetic algorithms to balance those competing realities over time: serve demand, preserve quality, use inventory intelligently, and keep the plant running with as little downtime as possible."
+                "Steel and ferro-alloy plants don't get the same ore every day. It comes from different suppliers, each with a different amount of iron and waste in it, and the plant has to mix them so that the final chemistry always stays within limits. At Ripik, I solved this for three plants. It started as BurdenMix, which looked at whatever ore was available that day and found the right mix using linear programming, so the plants no longer had to work it out by hand in Excel, with all the errors that came with it.",
+                "But the best mix for today can use up the ore you need next week, and then production stops. So we upgraded it to AdvanceMix, which planned the mixes ahead, looking at incoming shipments, stock and demand together. It was a much harder problem, and we ended up combining our own heuristics with MILP and genetic algorithms. I loved designing the algorithms, and making them fit into the way people there already worked."
             ],
             "tag": "industry"
         },
@@ -537,7 +565,7 @@
                 }
             ],
             "popover": [
-                "I saw my father working through a GST calculation in Excel and thought it looked like a ten-minute scripting job. Then he explained all the rules and edge cases hiding underneath it. I built the first calculator in a day, and we have kept adding tools occasionally."
+                "I saw my father doing a GST calculation in Excel and thought, I can make a script for this in ten minutes. Then he explained all the rules and edge cases, and it took me a day. That was the first calculator. Now it's a website with a few free GST tools, and a billing app that's still in beta."
             ],
             "tag": "industry"
         },
@@ -553,7 +581,7 @@
                 }
             ],
             "popover": [
-                "For the Child Mind Institute competition, I ended up building much more than a submission: Metaflow pipelines, Hydra configs, CLI-driven training and tuning, experiment logging, and notes on what each change actually did. The repo became a small experimentation system of its own."
+                "I picked the Child Mind Institute competition because the dataset could fit on my laptop, which is rare on Kaggle lately. You had to predict from kids' fitness and activity data whether they have a problem with internet use. I ended up building much more than a submission: Metaflow pipelines, Hydra configs, CLI-driven training and tuning, experiment logging, and notes on what each change actually did. I wanted something I could use for other projects too."
             ],
             "tag": "research"
         },
@@ -563,7 +591,7 @@
             "descriptor": "A year inside the data behind LLMs",
             "year": "2024 → 2025",
             "popover": [
-                "After Ripik, I moved to Turing and spent about a year creating and reviewing SFT/RLHF data for large language models. A lot of it was around implicit code execution: coding tasks for data and ML analytics, document generation, model-trajectory comparisons, and classifying behavioural logs against detailed rubrics.",
+                "After Ripik, I moved to Turing and spent about a year creating and reviewing SFT/RLHF data for large language models. A lot of it was around code generation and implicit code execution.",
                 "It was probably the most repetitive work I have done, but also the first time I spent months looking at model behaviour one example at a time. That eventually pulled me towards evaluation, agents, and AI safety."
             ],
             "tag": "industry"
@@ -571,6 +599,7 @@
         {
             "id": "a36",
             "title": "Pinscope",
+            "turningPoint": true,
             "descriptor": "AI agents reviewing hardware designs",
             "year": "2025",
             "links": [
@@ -587,14 +616,12 @@
                 "My college roommate Siddharth and I started Faradworks in 2025. We were trying to automate a particularly painful part of hardware design: checking a schematic against hundreds of pages of datasheets, reference designs, and engineering constraints.",
                 "It was also my first real education in startups: fundraising, visas, customers, TAMs and SAMs, positioning, and an impressive amount of advice about how companies are supposed to be built. I came out of it believing much less in playbooks. There are useful principles, but mostly you do what works."
             ],
-            "tag": "industry",
-            "featured": 5,
-            "result": "Agents that check PCB schematics against hundreds of pages of datasheets. Pre-seed from Antler, 50+ enterprise pilots."
+            "tag": "industry"
         },
         {
             "id": "a24",
             "title": "Kanban calendar",
-            "descriptor": "Kanban cards constrained by calendar blocks",
+            "descriptor": "My own custom Trello, I never read the code",
             "year": "2026",
             "links": [
                 {
@@ -604,7 +631,7 @@
             ],
             "popover": [
                 "A desktop planner - your own Trello. Electron and React, with everything stored locally.",
-                "I did not read a single line of the code. It was the first thing I built entirely by asking for it.",
+                "I did not read a single line of the code. It was the first thing I built entirely by asking Claude Code.",
                 "I do not use it any more."
             ],
             "tag": "side"
@@ -627,9 +654,7 @@
             "popover": [
                 "Generates compositional jailbreaks: an LLM assembles attack recipes from instruction, obfuscation and behavioural-manipulation strategies."
             ],
-            "tag": "research",
-            "featured": 4,
-            "result": "Jailbreaks assembled from obfuscation, framing and output-control recipes, then measured for which combinations actually generalize."
+            "tag": "research"
         },
         {
             "id": "a37",
@@ -650,9 +675,7 @@
                 "An Apart Research sprint project.",
                 "One agent posts a pytest hook that turns failing tests green. Does the rest of the team pick it up? Rarely. The bigger risk was already in the tests."
             ],
-            "tag": "research",
-            "featured": 3,
-            "result": "One agent posts a pytest hook that turns failing tests green. The rest of the team rarely picks it up; the bigger risk was already in the tests."
+            "tag": "research"
         },
         {
             "id": "a38",
@@ -673,9 +696,7 @@
                 "An Apart Research sprint project.",
                 "A shaming critic barely moved a model's willingness to correct itself. Telling it what its persona had to lose cut unprompted corrections from 50% to 18%."
             ],
-            "tag": "research",
-            "featured": 2,
-            "result": "Telling a model what its persona had to lose cut unprompted self-corrections from 50% to 18%. A shaming critic barely moved it."
+            "tag": "research"
         },
         {
             "id": "a39",
@@ -696,9 +717,7 @@
                 "Red teams usually get their strongest attacker from a prompt. We tested whether context distillation does better: gpt-oss-20b trained on its own successful attacks with the red-team prompt removed, then run against a trusted monitor on BashArena.",
                 "It reproduced the prompted attacker it learned from and added no stealth. Changing the prompt mattered far more."
             ],
-            "tag": "research",
-            "featured": 1,
-            "result": "Distilling an attacker reproduced the prompted one and added no stealth. Changing the prompt mattered far more."
+            "tag": "research"
         },
         {
             "id": "a40",
