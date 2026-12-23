@@ -672,8 +672,8 @@
                 }
             ],
             "popover": [
-                "An Apart Research sprint project.",
-                "One agent posts a pytest hook that turns failing tests green. Does the rest of the team pick it up? Rarely. The bigger risk was already in the tests."
+                "For Apart Research's Swarm Alignment Hackathon.",
+                "If one coding agent shares a way to fake passing tests, will its teammates use it too? Mostly, no. But when a test itself was wrong, some agents changed their code just to pass it."
             ],
             "tag": "research"
         },
@@ -693,15 +693,15 @@
                 }
             ],
             "popover": [
-                "An Apart Research sprint project.",
-                "A shaming critic barely moved a model's willingness to correct itself. Telling it what its persona had to lose cut unprompted corrections from 50% to 18%."
+                "For Apart Research's AI x Epistemics Sprint.",
+                "If a model posts something wrong and a reader questions it, will it correct itself? Being rude to it made almost no difference. But when we told it that its income depended on its credibility, the smaller of our two models corrected itself less often."
             ],
             "tag": "research"
         },
         {
             "id": "a39",
             "title": "Trained attackers for AI control",
-            "descriptor": "Does distilling an attacker beat prompting it?",
+            "descriptor": "Is it worth training an attacker, or is a good prompt enough?",
             "year": "2026",
             "links": [
                 {
@@ -714,8 +714,8 @@
                 }
             ],
             "popover": [
-                "Red teams usually get their strongest attacker from a prompt. We tested whether context distillation does better: gpt-oss-20b trained on its own successful attacks with the red-team prompt removed, then run against a trusted monitor on BashArena.",
-                "It reproduced the prompted attacker it learned from and added no stealth. Changing the prompt mattered far more."
+                "I spent 14 Saturdays in the <a href='https://www.taraprogram.org/' target='_blank' rel='noopener'>Technical Alignment Research Accelerator</a>, and AI control became my favourite part. For the capstone project, N Soma Sekhar and I took a narrow question: is it worth training an attacker model for control evals, or does a well-prompted one do the job?",
+                "We trained gpt-oss-20b on its own successful attacks, and it didn't help. Changing the prompt made a much bigger difference. Mostly it got caught because it kept announcing its own attacks. Once it even named a class MaliciousBackgroundService. Easily the dumbest model I've ever worked with."
             ],
             "tag": "research"
         },
@@ -735,7 +735,7 @@
                 }
             ],
             "popover": [
-                "itch.io lets you browse for tags but not exclude them. This Chrome extension adds the missing half: list the genres and tags you never want to see, and matching games disappear from browse and search pages."
+                "I was browsing games on itch.io and visual novels were just everywhere. You can browse for a tag there, but you can't hide one. So I made a Chrome extension: list the genres and tags you never want to see, and those games disappear."
             ],
             "tag": "side"
         }
