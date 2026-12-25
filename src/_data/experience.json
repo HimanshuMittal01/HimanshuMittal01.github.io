@@ -4,7 +4,7 @@
         "dates": "2026 – now",
         "logo": "/assets/images/logos/solumn.png",
         "text": [
-            "At <a class=\"experience-org\" href=\"https://solumn.ai/\" target=\"_blank\" rel=\"noopener\">Solumn AI</a>, I've worked on 3,000 sandboxed environments where agents have to find and patch real vulnerabilities, and on ToolDojo, a set of fake enterprise tools with prompt injections hidden inside.",
+            "At <a class=\"experience-org\" href=\"https://solumn.ai/\" target=\"_blank\" rel=\"noopener\">Solumn AI</a>, I run the RL environment work for AI safety. We've shipped 5,000+ environments so far, on things like deception, cyber harm and agents exceeding their authority. I also worked on ToolDojo, a benchmark where an agent has to use mock enterprise tools safely, even though some of them are poisoned.",
             "On the side, I do small research projects on <a href=\"/projects/#cheating-spread-in-agent-teams\">cheating in agent teams</a>, <a href=\"/projects/#defended-minds\">self-correction</a> and <a href=\"/projects/#trained-attackers-for-ai-control\">trained attackers</a>."
         ]
     },
